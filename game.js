@@ -13,44 +13,44 @@
   const modalContent = $('modalContent');
   const toastEl = $('toast');
   const nodes = {
-    opening: {speaker:'NARRACIÓN', text:'La niebla se tragó el sendero mucho antes de que Mika oyera el río. Sus gafas, siempre empañadas, apenas separaban los árboles de la noche.', next:'walk'},
-    walk: {speaker:'MIKA', text:'Solo tengo que seguir las piedras blancas. Una más… y estaré en casa antes de que mamá se dé cuenta.', next:'glimmer'},
+    opening: {speaker:'NARRACIÓN', text:'La niebla se tragó el sendero mucho antes de que Mitsu oyera el río. Sus gafas, siempre empañadas, apenas separaban los árboles de la noche.', next:'walk'},
+    walk: {speaker:'MITSU', text:'Solo tengo que seguir las piedras blancas. Una más… y estaré en casa antes de que mamá se dé cuenta.', next:'glimmer'},
     glimmer: {speaker:'NARRACIÓN', text:'Entonces, algo brilló entre las raíces. No era una luciérnaga. La luz latía, lenta y paciente, como un corazón que llevara siglos esperando.', next:'find'},
-    find: {speaker:'MIKA', text:'¿Una piedra? Parece… una estrella atrapada en el hielo.', next:'touchChoice'},
-    touchChoice: {speaker:'NARRACIÓN', text:'El bosque guarda silencio. ¿Qué hará Mika?', choices:[
+    find: {speaker:'MITSU', text:'¿Una piedra? Parece… una estrella atrapada en el hielo.', next:'touchChoice'},
+    touchChoice: {speaker:'NARRACIÓN', text:'El bosque guarda silencio. ¿Qué hará Mitsu?', choices:[
       {text:'Tomarla. La luz parece llamarla por su nombre.', next:'touch', flag:'curious'},
       {text:'Dejarla donde está y seguir el sendero.', next:'leave', flag:'careful'}
     ]},
-    touch: {speaker:'NARRACIÓN', text:'Al rozarla, el mundo se quebró en un millón de destellos. Mika vio el río, la luna, sus propias manos… nítidos por primera vez. Y vio algo más: cada instante, suspendido a su alrededor.', next:'awaken'},
-    leave: {speaker:'NARRACIÓN', text:'Mika dio un paso atrás. La piedra se elevó por sí sola y flotó hasta su palma. Un calor suave le recorrió el cuerpo; la niebla se volvió transparente y el bosque reveló todos sus secretos.', next:'awaken'},
-    awaken: {speaker:'MIKA', text:'Puedo ver… ¡Puedo ver! Pero… si alguien lo descubre, todo cambiará. ¿Y si esto también puede desaparecer?', next:'power'},
-    power: {speaker:'NARRACIÓN', text:'El tiempo obedeció a su miedo. Una gota de lluvia quedó quieta en el aire. Mika pensó en el instante anterior y el mundo retrocedió un latido.', next:'secret'},
-    secret: {speaker:'MIKA', text:'Nadie tiene que saberlo. Puedo seguir usando el bastón, como siempre. Si creen que no veo, nadie hará preguntas.', next:'meeting'},
+    touch: {speaker:'NARRACIÓN', text:'Al rozarla, el mundo se quebró en un millón de destellos. Mitsu vio el río, la luna, sus propias manos… nítidos por primera vez. Y vio algo más: cada instante, suspendido a su alrededor.', next:'awaken'},
+    leave: {speaker:'NARRACIÓN', text:'Mitsu dio un paso atrás. La piedra se elevó por sí sola y flotó hasta su palma. Un calor suave le recorrió el cuerpo; la niebla se volvió transparente y el bosque reveló todos sus secretos.', next:'awaken'},
+    awaken: {speaker:'MITSU', text:'Puedo ver… ¡Puedo ver! Pero… si alguien lo descubre, todo cambiará. ¿Y si esto también puede desaparecer?', next:'power'},
+    power: {speaker:'NARRACIÓN', text:'El tiempo obedeció a su miedo. Una gota de lluvia quedó quieta en el aire. Mitsu pensó en el instante anterior y el mundo retrocedió un latido.', next:'secret'},
+    secret: {speaker:'MITSU', text:'Nadie tiene que saberlo. Puedo seguir usando el bastón, como siempre. Si creen que no veo, nadie hará preguntas.', next:'meeting'},
     meeting: {speaker:'NARRACIÓN', text:'Una voz surgió tras los árboles. Era Leo, su amigo de la infancia, con una linterna temblorosa y barro hasta las rodillas.', next:'leo'},
-    leo: {speaker:'LEO', text:'¡Mika! Te estaba buscando. ¿Estás bien? Oí un ruido… y tu bastón está al otro lado del camino.', next:'honesty'},
-    honesty: {speaker:'MIKA', text:'El corazón le golpeó el pecho. Podía fingir, contarle la verdad o probar el poder que acababa de despertar.', next:'tellChoice'},
+    leo: {speaker:'LEO', text:'¡Mitsu! Te estaba buscando. ¿Estás bien? Oí un ruido… y tu bastón está al otro lado del camino.', next:'honesty'},
+    honesty: {speaker:'MITSU', text:'El corazón le golpeó el pecho. Podía fingir, contarle la verdad o probar el poder que acababa de despertar.', next:'tellChoice'},
     tellChoice: {speaker:'NARRACIÓN', text:'¿Qué le dirá a Leo?', choices:[
       {text:'Confiar en él: contarle lo que acaba de ocurrir.', next:'confess', flag:'trust'},
       {text:'Disimular: fingir que no ha visto nada.', next:'pretend', flag:'secret'},
       {text:'Detener el tiempo y escapar antes de responder.', next:'escape', flag:'bold'}
     ]},
-    confess: {speaker:'MIKA', text:'Leo… puedo verte. La piedra me devolvió la vista. Y creo que puedo detener el tiempo.', next:'reaction'},
-    pretend: {speaker:'MIKA', text:'Estoy bien. Solo… me tropecé. ¿Me ayudas a encontrar mi bastón?', next:'reaction'},
-    escape: {speaker:'NARRACIÓN', text:'El mundo quedó inmóvil. Mika cruzó el claro sin hacer ruido. Pero al volver a soltar el tiempo, Leo seguía allí, mirándola con preocupación.', next:'reaction'},
+    confess: {speaker:'MITSU', text:'Leo… puedo verte. La piedra me devolvió la vista. Y creo que puedo detener el tiempo.', next:'reaction'},
+    pretend: {speaker:'MITSU', text:'Estoy bien. Solo… me tropecé. ¿Me ayudas a encontrar mi bastón?', next:'reaction'},
+    escape: {speaker:'NARRACIÓN', text:'El mundo quedó inmóvil. Mitsu cruzó el claro sin hacer ruido. Pero al volver a soltar el tiempo, Leo seguía allí, mirándola con preocupación.', next:'reaction'},
     reaction: {speaker:'LEO', text:'Sea lo que sea, no tienes que resolverlo sola. Confiar en alguien también puede ser una forma de valentía.', next:'river'},
     river: {speaker:'NARRACIÓN', text:'Un estruendo sacudió el bosque: la crecida había roto el viejo puente. Al otro lado, una niña pedía ayuda desde una roca rodeada por el río.', next:'bridge'},
-    bridge: {speaker:'MIKA', text:'Puedo parar el agua… o volver atrás y buscar otro camino. Pero cada vez que lo hago, siento que la piedra se enfría.', next:'bridgeChoice'},
+    bridge: {speaker:'MITSU', text:'Puedo parar el agua… o volver atrás y buscar otro camino. Pero cada vez que lo hago, siento que la piedra se enfría.', next:'bridgeChoice'},
     bridgeChoice: {speaker:'NARRACIÓN', text:'La corriente crece. Elige cómo usar el don.', choices:[
       {text:'Detener el tiempo y cruzar por las piedras quietas.', next:'save', flag:'brave'},
       {text:'Retroceder hasta antes de que cediera el puente.', next:'rewindPath', flag:'wise'},
       {text:'Pedir ayuda a Leo y confiar en que juntos podrán cruzar.', next:'together', flag:'trust'}
     ]},
-    save: {speaker:'NARRACIÓN', text:'Mika alzó la mano. La lluvia se volvió cristal, el río dejó de rugir. Avanzó sobre el cauce inmóvil y llevó a la niña hasta la orilla. La piedra ardió con luz dorada.', next:'endingHero'},
-    rewindPath: {speaker:'NARRACIÓN', text:'Mika cerró los ojos y giró la piedra. El puente se recompuso, el agua retrocedió y el tiempo regresó a un instante más amable. Esta vez, encontró una ruta segura entre los árboles.', next:'endingBalance'},
+    save: {speaker:'NARRACIÓN', text:'Mitsu alzó la mano. La lluvia se volvió cristal, el río dejó de rugir. Avanzó sobre el cauce inmóvil y llevó a la niña hasta la orilla. La piedra ardió con luz dorada.', next:'endingHero'},
+    rewindPath: {speaker:'NARRACIÓN', text:'Mitsu cerró los ojos y giró la piedra. El puente se recompuso, el agua retrocedió y el tiempo regresó a un instante más amable. Esta vez, encontró una ruta segura entre los árboles.', next:'endingBalance'},
     together: {speaker:'LEO', text:'¡A la cuenta de tres! Yo te guío, tú sujetas la cuerda. No necesitamos magia para ser valientes.', next:'endingTogether'},
-    endingHero: {speaker:'EPÍLOGO', text:'Desde aquella noche, Mika dejó de esconder la luz de sus ojos. El bosque la llamó guardiana del instante: una heroína capaz de hacer una pausa, cuando el mundo más la necesitaba.', ending:true, endingTitle:'La guardiana del instante', endingText:'Mika eligió usar su don para proteger a los demás. La piedra brilló con más fuerza que nunca.'},
-    endingBalance: {speaker:'EPÍLOGO', text:'Mika aprendió que no todo error necesita borrarse. Algunos caminos se arreglan mirando hacia delante. La piedra quedó junto a su corazón, tranquila por primera vez en siglos.', ending:true, endingTitle:'Un mañana nuevo', endingText:'Mika encontró el equilibrio: no cambiar cada instante, sino elegir qué hacer con él.'},
-    endingTogether: {speaker:'EPÍLOGO', text:'Con Leo a su lado, Mika llegó hasta la niña. No detuvo el tiempo ni cambió el pasado. Por primera vez, dejó que alguien la guiara, y descubrió que la confianza también abre los ojos.', ending:true, endingTitle:'A través de la niebla', endingText:'Mika compartió su secreto y entendió que la magia más poderosa era no tener que estar sola.'}
+    endingHero: {speaker:'EPÍLOGO', text:'Desde aquella noche, Mitsu dejó de esconder la luz de sus ojos. El bosque la llamó guardiana del instante: una heroína capaz de hacer una pausa, cuando el mundo más la necesitaba.', ending:true, endingTitle:'La guardiana del instante', endingText:'Mitsu eligió usar su don para proteger a los demás. La piedra brilló con más fuerza que nunca.'},
+    endingBalance: {speaker:'EPÍLOGO', text:'Mitsu aprendió que no todo error necesita borrarse. Algunos caminos se arreglan mirando hacia delante. La piedra quedó junto a su corazón, tranquila por primera vez en siglos.', ending:true, endingTitle:'Un mañana nuevo', endingText:'Mitsu encontró el equilibrio: no cambiar cada instante, sino elegir qué hacer con él.'},
+    endingTogether: {speaker:'EPÍLOGO', text:'Con Leo a su lado, Mitsu llegó hasta la niña. No detuvo el tiempo ni cambió el pasado. Por primera vez, dejó que alguien la guiara, y descubrió que la confianza también abre los ojos.', ending:true, endingTitle:'A través de la niebla', endingText:'Mitsu compartió su secreto y entendió que la magia más poderosa era no tener que estar sola.'}
   };
   let current = 'opening';
   let history = [];
@@ -178,7 +178,7 @@
   function openModal(kind) {
     clearTimeout(autoTimer);
     if (kind === 'journal') {
-      modalTitle.textContent = 'Diario de Mika';
+      modalTitle.textContent = 'Diario de Mitsu';
       modalContent.innerHTML = '<p><em>21:17 — Bosque de las Horas</em></p><p>Las gafas ya no se empañan. Veo cada hoja, cada estrella… y el instante antes de que suceda. La piedra me dio algo imposible. ¿Podré seguir siendo yo?</p><ul><li>Una piedra que brilla entre las raíces.</li><li>Un secreto que pesa más que el bastón.</li><li>Un amigo que no ha dejado de buscarme.</li></ul><p><small>Lo que elijas puede cambiar el final.</small></p>';
     } else {
       modalTitle.textContent = 'Ajustes';
@@ -221,6 +221,6 @@
   });
   // Start on a fully rendered title screen without advancing the story underneath it.
   speakerEl.textContent = 'NARRACIÓN';
-  textEl.textContent = 'La niebla se tragó el sendero mucho antes de que Mika oyera el río.';
+  textEl.textContent = 'La niebla se tragó el sendero mucho antes de que Mitsu oyera el río.';
   updateProgress();
 })();
