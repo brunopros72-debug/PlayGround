@@ -1,21 +1,31 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://aiko.gd" id="1"]
+[ext_resource type="Script" path="res://aiko.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/aiko/aiko_spriteframes.tres" id="2_frames"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
-radius = 7.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 8.0
 
 [node name="Aiko" type="CharacterBody2D" groups=["player"]]
+y_sort_enabled = true
 collision_layer = 2
 collision_mask = 1
-script = ExtResource("1")
+motion_mode = 1
+script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -12)
+texture_filter = 1
+offset = Vector2(0, -56)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1)
-shape = SubResource("CircleShape2D_1")
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_body")
 
-[node name="RestTimer" type="Timer" parent="."]
-one_shot = true
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -46)
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

@@ -1,0 +1,1497 @@
+{
+  "source": "source_seq372_0.jpg",
+  "source_size": [
+    840,
+    1024
+  ],
+  "grid": {
+    "columns": 8,
+    "rows": 9
+  },
+  "note": "Recorte exacto por cuadrícula, fondo blanco eliminado con flood fill; sin escalar ni redibujar.",
+  "rows": {
+    "1": {
+      "animation": "idle",
+      "frame_count": 6,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row01_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 62,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row01_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 62,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            114
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row01_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 62,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row01_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 62,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 5,
+          "file": "res://assets/aiko/frames/row01_col05.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 62,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 6,
+          "file": "res://assets/aiko/frames/row01_col06.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 62,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    },
+    "2": {
+      "animation": "walk_alt",
+      "frame_count": 8,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row02_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 71,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            114
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row02_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 71,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            114
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row02_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 71,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            114
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row02_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 71,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            114
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 5,
+          "file": "res://assets/aiko/frames/row02_col05.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 71,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 6,
+          "file": "res://assets/aiko/frames/row02_col06.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 71,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            114
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 7,
+          "file": "res://assets/aiko/frames/row02_col07.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 71,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            114
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 8,
+          "file": "res://assets/aiko/frames/row02_col08.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 71,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    },
+    "3": {
+      "animation": "walk_down",
+      "frame_count": 8,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row03_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 70,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row03_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 70,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row03_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 70,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row03_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 70,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 5,
+          "file": "res://assets/aiko/frames/row03_col05.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 70,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 6,
+          "file": "res://assets/aiko/frames/row03_col06.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 70,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 7,
+          "file": "res://assets/aiko/frames/row03_col07.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 70,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            117
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 8,
+          "file": "res://assets/aiko/frames/row03_col08.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 0,
+            "w": 70,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    },
+    "4": {
+      "animation": "pick_up",
+      "frame_count": 4,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row04_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 19,
+            "y": 0,
+            "w": 67,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row04_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 19,
+            "y": 0,
+            "w": 67,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row04_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 19,
+            "y": 0,
+            "w": 67,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row04_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 19,
+            "y": 0,
+            "w": 67,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    },
+    "5": {
+      "animation": "run",
+      "frame_count": 5,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row05_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 4,
+            "y": 0,
+            "w": 96,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row05_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 4,
+            "y": 0,
+            "w": 96,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row05_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 4,
+            "y": 0,
+            "w": 96,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row05_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 4,
+            "y": 0,
+            "w": 96,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 5,
+          "file": "res://assets/aiko/frames/row05_col05.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 4,
+            "y": 0,
+            "w": 96,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    },
+    "6": {
+      "animation": "walk_book",
+      "frame_count": 8,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row06_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 65,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row06_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 65,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row06_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 65,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row06_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 65,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 5,
+          "file": "res://assets/aiko/frames/row06_col05.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 65,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 6,
+          "file": "res://assets/aiko/frames/row06_col06.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 65,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 7,
+          "file": "res://assets/aiko/frames/row06_col07.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 65,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 8,
+          "file": "res://assets/aiko/frames/row06_col08.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 65,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    },
+    "7": {
+      "animation": "idle_alt",
+      "frame_count": 6,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row07_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 64,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row07_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 64,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row07_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 64,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            117
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row07_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 64,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 5,
+          "file": "res://assets/aiko/frames/row07_col05.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 64,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 6,
+          "file": "res://assets/aiko/frames/row07_col06.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 20,
+            "y": 0,
+            "w": 64,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    },
+    "8": {
+      "animation": "walk_left",
+      "frame_count": 6,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row08_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 1,
+            "w": 71,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row08_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 1,
+            "w": 71,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row08_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 1,
+            "w": 71,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row08_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 1,
+            "w": 71,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 5,
+          "file": "res://assets/aiko/frames/row08_col05.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 1,
+            "w": 71,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            116
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 6,
+          "file": "res://assets/aiko/frames/row08_col06.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 17,
+            "y": 1,
+            "w": 71,
+            "h": 113
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    },
+    "9": {
+      "animation": "idle_book",
+      "frame_count": 6,
+      "frame_size": [
+        120,
+        124
+      ],
+      "feet_anchor": [
+        60,
+        118
+      ],
+      "frames": [
+        {
+          "column": 1,
+          "file": "res://assets/aiko/frames/row09_col01.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 61,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 2,
+          "file": "res://assets/aiko/frames/row09_col02.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 61,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 3,
+          "file": "res://assets/aiko/frames/row09_col03.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 61,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 4,
+          "file": "res://assets/aiko/frames/row09_col04.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 61,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 5,
+          "file": "res://assets/aiko/frames/row09_col05.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 61,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        },
+        {
+          "column": 6,
+          "file": "res://assets/aiko/frames/row09_col06.png",
+          "size": [
+            120,
+            124
+          ],
+          "crop": {
+            "x": 22,
+            "y": 0,
+            "w": 61,
+            "h": 114
+          },
+          "feet_pixel": [
+            60,
+            115
+          ],
+          "feet_anchor": [
+            60,
+            118
+          ]
+        }
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "row": 1,
+      "fps": 6.0,
+      "loop": true,
+      "flip_h": false,
+      "frames": [
+        "res://assets/aiko/frames/row01_col01.png",
+        "res://assets/aiko/frames/row01_col02.png",
+        "res://assets/aiko/frames/row01_col03.png",
+        "res://assets/aiko/frames/row01_col04.png",
+        "res://assets/aiko/frames/row01_col05.png",
+        "res://assets/aiko/frames/row01_col06.png"
+      ]
+    },
+    "walk_down": {
+      "row": 3,
+      "fps": 10.0,
+      "loop": true,
+      "flip_h": false,
+      "frames": [
+        "res://assets/aiko/frames/row03_col01.png",
+        "res://assets/aiko/frames/row03_col02.png",
+        "res://assets/aiko/frames/row03_col03.png",
+        "res://assets/aiko/frames/row03_col04.png",
+        "res://assets/aiko/frames/row03_col05.png",
+        "res://assets/aiko/frames/row03_col06.png",
+        "res://assets/aiko/frames/row03_col07.png",
+        "res://assets/aiko/frames/row03_col08.png"
+      ]
+    },
+    "walk_left": {
+      "row": 8,
+      "fps": 10.0,
+      "loop": true,
+      "flip_h": false,
+      "frames": [
+        "res://assets/aiko/frames/row08_col01.png",
+        "res://assets/aiko/frames/row08_col02.png",
+        "res://assets/aiko/frames/row08_col03.png",
+        "res://assets/aiko/frames/row08_col04.png",
+        "res://assets/aiko/frames/row08_col05.png",
+        "res://assets/aiko/frames/row08_col06.png"
+      ]
+    },
+    "walk_right": {
+      "row": 8,
+      "fps": 10.0,
+      "loop": true,
+      "flip_h": true,
+      "frames": [
+        "res://assets/aiko/frames/row08_col01.png",
+        "res://assets/aiko/frames/row08_col02.png",
+        "res://assets/aiko/frames/row08_col03.png",
+        "res://assets/aiko/frames/row08_col04.png",
+        "res://assets/aiko/frames/row08_col05.png",
+        "res://assets/aiko/frames/row08_col06.png"
+      ]
+    },
+    "run": {
+      "row": 5,
+      "fps": 12.0,
+      "loop": true,
+      "flip_h": false,
+      "frames": [
+        "res://assets/aiko/frames/row05_col01.png",
+        "res://assets/aiko/frames/row05_col02.png",
+        "res://assets/aiko/frames/row05_col03.png",
+        "res://assets/aiko/frames/row05_col04.png",
+        "res://assets/aiko/frames/row05_col05.png"
+      ]
+    },
+    "pick_up": {
+      "row": 4,
+      "fps": 8.0,
+      "loop": false,
+      "flip_h": false,
+      "frames": [
+        "res://assets/aiko/frames/row04_col01.png",
+        "res://assets/aiko/frames/row04_col02.png",
+        "res://assets/aiko/frames/row04_col03.png",
+        "res://assets/aiko/frames/row04_col04.png"
+      ]
+    },
+    "idle_book": {
+      "row": 9,
+      "fps": 5.0,
+      "loop": true,
+      "flip_h": false,
+      "frames": [
+        "res://assets/aiko/frames/row09_col01.png",
+        "res://assets/aiko/frames/row09_col02.png",
+        "res://assets/aiko/frames/row09_col03.png",
+        "res://assets/aiko/frames/row09_col04.png",
+        "res://assets/aiko/frames/row09_col05.png",
+        "res://assets/aiko/frames/row09_col06.png"
+      ]
+    }
+  },
+  "missing": {
+    "walk_up": "La hoja no contiene fotogramas de espaldas. No se inventan.",
+    "rest": "La hoja no contiene una pose de descanso (acostada/sentada). No se inventa."
+  }
+}

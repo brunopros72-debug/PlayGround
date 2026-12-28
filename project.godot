@@ -18,6 +18,12 @@ window/size/window_width_override=960
 window/size/window_height_override=540
 window/stretch/mode="canvas_items"
 
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.12, 0.19, 0.1, 1)
+
 [input]
 
 move_up={"deadzone":0.5,"events":[{"type":"Key","keycode":87,"physical_keycode":87},{"type":"Key","keycode":4194320,"physical_keycode":4194320}]}

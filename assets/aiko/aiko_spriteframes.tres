@@ -1,0 +1,220 @@
+[gd_resource type="SpriteFrames" load_steps=59 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row01_col01.png" id="t1_1_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row01_col02.png" id="t2_1_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row01_col03.png" id="t3_1_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row01_col04.png" id="t4_1_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row01_col05.png" id="t5_1_5"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row01_col06.png" id="t6_1_6"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row02_col01.png" id="t7_2_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row02_col02.png" id="t8_2_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row02_col03.png" id="t9_2_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row02_col04.png" id="t10_2_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row02_col05.png" id="t11_2_5"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row02_col06.png" id="t12_2_6"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row02_col07.png" id="t13_2_7"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row02_col08.png" id="t14_2_8"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row03_col01.png" id="t15_3_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row03_col02.png" id="t16_3_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row03_col03.png" id="t17_3_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row03_col04.png" id="t18_3_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row03_col05.png" id="t19_3_5"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row03_col06.png" id="t20_3_6"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row03_col07.png" id="t21_3_7"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row03_col08.png" id="t22_3_8"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row04_col01.png" id="t23_4_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row04_col02.png" id="t24_4_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row04_col03.png" id="t25_4_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row04_col04.png" id="t26_4_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row05_col01.png" id="t27_5_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row05_col02.png" id="t28_5_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row05_col03.png" id="t29_5_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row05_col04.png" id="t30_5_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row05_col05.png" id="t31_5_5"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row06_col01.png" id="t32_6_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row06_col02.png" id="t33_6_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row06_col03.png" id="t34_6_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row06_col04.png" id="t35_6_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row06_col05.png" id="t36_6_5"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row06_col06.png" id="t37_6_6"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row06_col07.png" id="t38_6_7"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row06_col08.png" id="t39_6_8"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row07_col01.png" id="t40_7_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row07_col02.png" id="t41_7_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row07_col03.png" id="t42_7_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row07_col04.png" id="t43_7_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row07_col05.png" id="t44_7_5"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row07_col06.png" id="t45_7_6"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row08_col01.png" id="t46_8_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row08_col02.png" id="t47_8_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row08_col03.png" id="t48_8_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row08_col04.png" id="t49_8_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row08_col05.png" id="t50_8_5"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row08_col06.png" id="t51_8_6"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row09_col01.png" id="t52_9_1"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row09_col02.png" id="t53_9_2"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row09_col03.png" id="t54_9_3"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row09_col04.png" id="t55_9_4"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row09_col05.png" id="t56_9_5"]
+[ext_resource type="Texture2D" path="res://assets/aiko/frames/row09_col06.png" id="t57_9_6"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t1_1_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t2_1_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t3_1_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t4_1_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t5_1_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t6_1_6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t15_3_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t16_3_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t17_3_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t18_3_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t19_3_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t20_3_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t21_3_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t22_3_8")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t46_8_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t47_8_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t48_8_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t49_8_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t50_8_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t51_8_6")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t46_8_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t47_8_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t48_8_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t49_8_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t50_8_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t51_8_6")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t27_5_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t28_5_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t29_5_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t30_5_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t31_5_5")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t23_4_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t24_4_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t25_4_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t26_4_4")
+}],
+"loop": false,
+"name": &"pick_up",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t52_9_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t53_9_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t54_9_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t55_9_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t56_9_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t57_9_6")
+}],
+"loop": true,
+"name": &"idle_book",
+"speed": 5.0
+}]
