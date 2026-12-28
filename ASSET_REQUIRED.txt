@@ -1,0 +1,16 @@
+ASSET NEEDED
+
+Save the attached Aiko sprite sheet as:
+
+assets/aiko/aiko_spritesheet.png
+
+Do not resize or recolor it. The intended grid is 8 columns x 10 rows.
+Once present, run:
+
+python3 tools/crop_aiko.py
+
+The script generates:
+- assets/aiko/frames/<row>_<col>.png
+- assets/aiko/aiko_spriteframes.tres
+
+Missing animation rows or frames are reported instead of invented.
