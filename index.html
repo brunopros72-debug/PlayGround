@@ -1,74 +1,1181 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>La Cosecha Perdida</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23231a10'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23e8dfcb'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%236b7f9e'/%3E%3C/svg%3E">
+<title>Aiko Yukishiro · Bosque de Kurihara</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;font-family:Georgia,"Times New Roman",serif;color:#e8dfc8;touch-action:none}canvas{display:block;width:100%;height:100%;image-rendering:auto}
-#top{position:absolute;left:0;right:0;top:0;height:74px;background:linear-gradient(#281f16ee,#20190fe8);border-bottom:2px solid #6a4a2a;display:flex;align-items:center;padding:8px 15px;gap:12px}
-.stat{height:58px;background:#17130fe8;border:2px solid #5a442d;box-shadow:inset 0 0 10px #000;padding:6px 10px;border-radius:3px}.stat.huge{width:150px}.stat.mid{width:112px}.stat.small{width:82px}.label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#a99a7b}.value{font-size:20px;font-weight:bold;text-shadow:1px 2px #000}.bar{height:7px;background:#090807;border:1px solid #55422b;margin-top:4px}.fill{height:100%;width:100%;background:linear-gradient(90deg,#9bd14d,#c4de61)}
-#day{margin-left:auto;text-align:right}.sun{color:#e6bc57;font-size:24px}.daytext{font-size:12px;color:#bfb18f}
-#left{position:absolute;left:13px;top:88px;width:170px}.panel{background:#17130fdf;border:2px solid #614b30;padding:8px;margin-bottom:8px;border-radius:3px}.panel h3{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#cbb98e;border-bottom:1px solid #4b3a27;padding-bottom:5px}.crew{display:grid;grid-template-columns:34px 1fr;gap:7px;align-items:center;margin:6px 0}.portrait{width:34px;height:34px;border:1px solid #826844;background:linear-gradient(135deg,#9a6940,#50331f);border-radius:50%;display:grid;place-items:center;font-size:20px}.crewname{font-size:12px}.crewstatus{font-size:9px;color:#8eb66a}
-#quest{position:absolute;right:13px;top:88px;width:205px}.questtitle{font-size:13px;color:#d4c59f}.queststep{font-size:11px;margin-top:8px;line-height:1.35;color:#aa9e82}.queststep.done{color:#82ac67;text-decoration:line-through}
-#bottom{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:7px}.action{width:64px;height:64px;border:2px solid #715638;background:linear-gradient(#3e3425,#1c1811);color:#ddd1b5;border-radius:4px;font-family:Georgia,serif;box-shadow:0 4px 12px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}.action .icon{font-size:25px}.action .key{font-size:9px;color:#ad9d7d}.action.selected{border-color:#d0b36f;background:linear-gradient(#665436,#30291d)}
-#info{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);background:#17130fda;border:1px solid #5d4a31;padding:5px 12px;font-size:11px;color:#beb18e;pointer-events:none}
-#pause{position:absolute;right:14px;bottom:13px;width:44px;height:44px;border:2px solid #715638;background:#201a12;color:#d8c99f;font-size:18px}
-#toast{position:absolute;left:50%;top:95px;transform:translateX(-50%) translateY(-20px);background:#17130feF;border:2px solid #715638;padding:8px 15px;font-size:12px;opacity:0;transition:.25s}.show{opacity:1!important;transform:translateX(-50%) translateY(0)!important}
-@media(max-width:700px){#top{height:64px;padding:5px 7px}.stat.huge{width:108px}.stat.mid{width:86px}.stat.small{width:64px}.stat{height:52px;padding:5px}.value{font-size:16px}.label{font-size:8px}#left{left:6px;top:72px;width:118px}.portrait{width:28px;height:28px}.crew{grid-template-columns:28px 1fr}.panel{padding:5px}.crewname{font-size:10px}#quest{display:none}#bottom{bottom:8px}.action{width:52px;height:52px}.action .icon{font-size:20px}#info{bottom:66px;max-width:55%;text-align:center}#pause{display:none}}
-</style></head>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#080b09}
+  body{display:grid;place-items:center;font-family:ui-monospace,"Cascadia Mono","Courier New",monospace;user-select:none;-webkit-user-select:none;touch-action:none}
+  #frame{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);font-size:calc(min(100vw,177.7778vh) / 64);overflow:hidden;background:#1a2a1a;box-shadow:0 0 6em #000c;isolation:isolate}
+  #game{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
+  #frame::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 5em rgba(4,7,5,.55);z-index:6}
+  .hidden{display:none!important}
+  .hud{position:absolute;inset:0;pointer-events:none;z-index:10;color:#eadfc4}
+  .panel{background:linear-gradient(180deg,rgba(35,29,21,.94),rgba(19,16,12,.93));border:.22em solid #725837;box-shadow:inset 0 0 0 .11em #1b140d,0 .35em 0 rgba(0,0,0,.35);padding:.72em .85em}
+  .vitals{position:absolute;left:1.25em;top:1.25em;width:27em}
+  .identity{display:flex;align-items:center;gap:.65em;padding-bottom:.55em;border-bottom:.1em solid #59432a}
+  .mark{flex:0 0 auto;width:2.15em;height:2.15em;display:grid;place-items:center;background:#ded6c5;border:.18em solid #7b8798;color:#586f8f;font-size:1em;font-weight:900;line-height:1;box-shadow:inset 0 0 0 .18em #f5f0e5,0 .2em 0 #0008}
+  .mark b{font-family:Georgia,"Times New Roman",serif;font-size:1.35em;transform:translateY(-.03em)}
+  .who{min-width:0}
+  .who strong{display:block;font-size:.9em;line-height:1.15;letter-spacing:.11em;color:#f4ead3;text-shadow:.08em .1em #000}
+  .who small{display:block;font-size:.6em;letter-spacing:.13em;color:#b9a989;margin-top:.22em}
+  .stamp{margin-left:auto;text-align:right;font-size:.52em;line-height:1.35;letter-spacing:.1em;color:#d7aa61;border-left:.1em solid #59432a;padding-left:.7em;white-space:nowrap}
+  .bars{display:grid;grid-template-columns:1fr 1fr;gap:.42em .95em;margin-top:.62em}
+  .bar{display:flex;align-items:center;gap:.42em;min-width:0}
+  .bar label{flex:0 0 4.4em;font-size:.62em;letter-spacing:.08em;color:#d2c3a3}
+  .track{position:relative;flex:1;height:.78em;background:#0b0907;border:.15em solid #3c2d1e;box-shadow:inset 0 .12em 0 #0008}
+  .track i{position:absolute;left:0;top:0;bottom:0;display:block;width:100%;transition:width .12s linear}
+  .track i::after{content:"";position:absolute;left:0;right:0;top:0;height:28%;background:rgba(255,255,255,.2)}
+  #barHealth{background:linear-gradient(90deg,#9f3731,#df6856)}
+  #barHunger{background:linear-gradient(90deg,#b3682e,#e0a04e)}
+  #barThirst{background:linear-gradient(90deg,#2f7087,#69b3c2)}
+  #barStamina{background:linear-gradient(90deg,#687f36,#b3c45c)}
+  .bar.low .track{border-color:#a54337;animation:blink .7s steps(2,end) infinite}
+  @keyframes blink{50%{opacity:.55}}
+  .timePanel{position:absolute;right:1.25em;top:1.25em;width:21.5em}
+  .phaseRow{display:flex;align-items:center;gap:.7em}
+  .orb{position:relative;flex:0 0 auto;width:2.3em;height:2.3em;border:.15em solid #2b1e10;background:#e6b54d;box-shadow:inset -.35em -.35em 0 #b7782c,0 0 .9em #e6b54d66}
+  .orb.moon{background:#bcc9df;box-shadow:inset -.55em -.2em 0 #7e91b5,0 0 .9em #b7c8ea55;border-color:#202944}
+  .orb.dusk{background:#dd8552;box-shadow:inset -.4em -.35em 0 #8b4c5e,0 0 .9em #df8b5866;border-color:#3b2030}
+  .orb::before{content:"";position:absolute;left:18%;top:18%;width:22%;height:22%;background:rgba(255,255,255,.5)}
+  .phaseText{min-width:0;flex:1}
+  .phaseText small{display:block;font-size:.6em;letter-spacing:.13em;color:#d9b777}
+  .phaseText b{display:block;font-size:1.25em;line-height:1.15;letter-spacing:.08em;color:#f3ead5;text-shadow:.08em .1em #000}
+  .timeTrack{height:.6em;margin-top:.65em;background:#0b0907;border:.15em solid #3c2d1e}
+  .timeTrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e6b54d,#d78850 55%,#6e84b5);transition:width .2s linear}
+  .goal{margin-top:.6em;padding-top:.5em;border-top:.1em solid #59432a;font-size:.63em;line-height:1.35;letter-spacing:.06em;color:#c7ba99}
+  .goal b{color:#f0dfba}
+  .loot{position:absolute;left:1.25em;bottom:1.25em;display:flex;gap:.42em}
+  .chip{display:flex;align-items:center;gap:.45em;background:rgba(19,16,12,.9);border:.2em solid #644d31;box-shadow:0 .25em 0 rgba(0,0,0,.3);padding:.4em .62em;font-size:.72em;letter-spacing:.08em;color:#d8c9aa}
+  .chip b{min-width:1.1em;text-align:right;color:#f5ebd3;font-size:1.18em}
+  .chip i{display:block;width:.9em;height:.9em;border:.1em solid #0009;box-shadow:inset .15em .15em 0 rgba(255,255,255,.25)}
+  .iconWood{background:#9b6c3d}.iconBerry{background:#c84f63}.iconWater{background:#5b9eaf}
+  .footer{position:absolute;right:1.25em;bottom:1.35em;text-align:right;white-space:nowrap;text-shadow:.08em .1em #000}
+  .footer .keys{display:block;font-size:.65em;letter-spacing:.05em;color:#d4c7aa}
+  .footer .missing{display:block;margin-top:.35em;font-size:.6em;letter-spacing:.05em;color:#d4a35e}
+  kbd{display:inline-block;background:#e9dfc7;color:#231a10;border:.12em solid #7c6644;padding:0 .2em;font:inherit;font-size:.9em}
+  .prompt{position:absolute;left:50%;bottom:5.1em;transform:translateX(-50%);display:flex;align-items:center;gap:.55em;background:rgba(20,16,11,.94);border:.2em solid #c69e5b;box-shadow:0 .3em 0 rgba(0,0,0,.4),0 0 1.1em rgba(0,0,0,.35);padding:.45em .8em .45em .5em;font-size:.78em;letter-spacing:.06em;color:#f2e6ca;pointer-events:none;animation:promptIn .16s steps(2,end)}
+  .prompt kbd{font-size:.92em;padding:.2em .45em;border:.15em solid #6d5839;background:#f4e4ba;color:#2a1c0d;box-shadow:0 .15em 0 #0008}
+  @keyframes promptIn{from{transform:translateX(-50%) translateY(.4em);opacity:0}}
+  .toast{position:absolute;left:50%;top:10.25em;transform:translate(-50%,-.5em);background:rgba(19,15,10,.94);border:.2em solid #7d623d;box-shadow:0 .3em 0 rgba(0,0,0,.35);padding:.45em .9em;font-size:.74em;letter-spacing:.05em;color:#f2e4c6;opacity:0;transition:opacity .18s linear,transform .18s steps(2,end);max-width:48em;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .touch{display:none}
+  .touchOn .touch{display:flex}
+  .touchOn .footer,.touchOn .prompt{display:none}
+  .touchOn .loot{top:9.85em;bottom:auto;left:1.25em}
+  .touchOn .toast{top:13.6em}
+  .stick{position:absolute;left:2.3em;bottom:2em;width:10.4em;height:10.4em;border:.3em solid rgba(222,204,168,.55);background:rgba(18,15,11,.42);box-shadow:inset 0 0 0 .25em rgba(0,0,0,.25),0 .3em 0 rgba(0,0,0,.25);pointer-events:auto;touch-action:none;z-index:12}
+  .stick::before,.stick::after{content:"";position:absolute;background:rgba(222,204,168,.25)}
+  .stick::before{left:50%;top:12%;bottom:12%;width:.15em;transform:translateX(-50%)}
+  .stick::after{top:50%;left:12%;right:12%;height:.15em;transform:translateY(-50%)}
+  .knob{position:absolute;left:50%;top:50%;width:4em;height:4em;border:.25em solid #e0c28a;background:rgba(74,58,37,.92);box-shadow:inset 0 0 0 .22em rgba(0,0,0,.25),0 .25em 0 rgba(0,0,0,.3);transform:translate(-50%,-50%)}
+  .tbtns{position:absolute;right:2.1em;bottom:2.3em;display:flex;align-items:flex-end;gap:1em;pointer-events:auto;z-index:12}
+  .tbtn{width:4.9em;height:4.9em;border:.25em solid #7e6440;background:rgba(26,21,15,.88);color:#eadbbd;font:700 1.1em/1 ui-monospace,monospace;letter-spacing:.04em;box-shadow:0 .3em 0 rgba(0,0,0,.35),inset 0 0 0 .18em rgba(0,0,0,.25);touch-action:none}
+  .tbtn.pick{width:5.9em;height:5.9em;border-color:#d2ab63;background:rgba(86,60,28,.92);color:#ffe9b8;font-size:1.15em}
+  .tbtn.active{transform:translateY(.2em);border-color:#e4c178;background:rgba(112,79,37,.95)}
+  .overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(5,9,7,.76);backdrop-filter:blur(2px)}
+  .card{width:39em;max-width:88%;background:linear-gradient(180deg,#2c2419,#17130e);border:.28em solid #967244;box-shadow:inset 0 0 0 .14em #493722,0 1em 0 rgba(0,0,0,.35),0 0 4em #000;padding:1.8em 2.1em 1.7em;text-align:center}
+  .kicker{font-size:.66em;letter-spacing:.3em;color:#c69d5c}
+  .card h1{margin:.15em 0 .18em;font-family:Georgia,"Times New Roman",serif;font-size:2.65em;line-height:1.05;letter-spacing:.1em;color:#f4d99f;text-shadow:.08em .1em #000}
+  .card p{margin:0 auto;max-width:30em;font-size:.78em;line-height:1.6;color:#d3c5a7;letter-spacing:.03em}
+  .endStats{display:flex;justify-content:center;gap:.6em;margin:1.2em 0 1.3em;flex-wrap:wrap}
+  .endStats span{background:rgba(12,10,7,.7);border:.15em solid #59452c;padding:.42em .7em;font-size:.68em;letter-spacing:.06em;color:#ead9b7}
+  .btn{font:700 .86em/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#20170d;background:linear-gradient(180deg,#f0d08f,#c69a56);border:.2em solid #6d4f2c;box-shadow:0 .3em 0 #3a2918,inset 0 .12em 0 rgba(255,255,255,.4);padding:.8em 1.5em;cursor:pointer}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:translateY(.2em);box-shadow:0 .12em 0 #3a2918}
+  .finePrint{margin-top:1.1em;font-size:.58em;letter-spacing:.05em;line-height:1.55;color:#a89677}
+  .touchOn .btn,.touchOn .tbtn{-webkit-tap-highlight-color:transparent}
+  @media (orientation:portrait){#frame{width:100vw;height:56.25vw}#rotateHint{display:block}}
+  #rotateHint{display:none;position:fixed;left:0;right:0;bottom:1.2em;text-align:center;font-size:11px;letter-spacing:.08em;color:#a99c81;z-index:50}
+</style>
+</head>
 <body>
-<canvas id="game"></canvas>
-<div id="top">
- <div class="stat huge"><div class="label">Salud</div><div class="value" id="health">100</div><div class="bar"><div class="fill" id="healthFill"></div></div></div>
- <div class="stat mid"><div class="label">Hambre</div><div class="value" id="hunger">86%</div></div>
- <div class="stat small"><div class="label">Agua</div><div class="value" id="thirst">72</div></div>
- <div class="stat mid"><div class="label">Recursos</div><div class="value" id="resources">24</div></div>
- <div id="day"><div class="sun">☀ &nbsp; <span id="time">08:20</span></div><div class="daytext">DÍA <span id="daynum">3</span> · PRIMAVERA</div></div>
+<div id="frame">
+  <canvas id="game" width="640" height="360" aria-label="Aiko Yukishiro en el Bosque de Kurihara"></canvas>
+
+  <div id="hud" class="hud">
+    <section class="panel vitals" aria-label="Estado de Aiko">
+      <div class="identity">
+        <div class="mark"><b>雪</b></div>
+        <div class="who"><strong>AIKO YUKISHIRO</strong><small>BOSQUE DE KURIHARA</small></div>
+        <div class="stamp">DÍA 1<br>PRIMAVERA</div>
+      </div>
+      <div class="bars">
+        <div class="bar" id="wrapHealth"><label>VIDA</label><div class="track"><i id="barHealth"></i></div></div>
+        <div class="bar" id="wrapHunger"><label>HAMBRE</label><div class="track"><i id="barHunger"></i></div></div>
+        <div class="bar" id="wrapThirst"><label>AGUA</label><div class="track"><i id="barThirst"></i></div></div>
+        <div class="bar" id="wrapStamina"><label>ENERGÍA</label><div class="track"><i id="barStamina"></i></div></div>
+      </div>
+    </section>
+
+    <section class="panel timePanel" aria-label="Tiempo y objetivo">
+      <div class="phaseRow">
+        <div id="orb" class="orb"></div>
+        <div class="phaseText"><small id="phaseLabel">DÍA 1 · MAÑANA</small><b id="clock">02:00</b></div>
+      </div>
+      <div class="timeTrack"><i id="timeFill"></i></div>
+      <div class="goal"><b>OBJETIVO</b> · Sobrevive hasta el amanecer. Recoge agua y bayas; de noche, no te alejes de la hoguera.</div>
+    </section>
+
+    <div class="loot" aria-label="Suministros recogidos">
+      <div class="chip"><i class="iconWood"></i>MADERA <b id="woodCount">0</b></div>
+      <div class="chip"><i class="iconBerry"></i>BAYAS <b id="berryCount">0</b></div>
+      <div class="chip"><i class="iconWater"></i>AGUA <b id="waterCount">0</b></div>
+    </div>
+
+    <div id="prompt" class="prompt hidden"><kbd>E</kbd><span id="promptText">Recoger</span></div>
+    <div id="toast" class="toast"></div>
+
+    <div class="footer">
+      <span class="keys"><kbd>WASD</kbd>/<kbd>↑↓←→</kbd> mover &nbsp;·&nbsp; <kbd>SHIFT</kbd> correr &nbsp;·&nbsp; <kbd>E</kbd> recoger &nbsp;·&nbsp; <kbd>R</kbd> descansar</span>
+      <span class="missing">Fotogramas faltantes en la hoja: caminar hacia arriba y descansar</span>
+    </div>
+  </div>
+
+  <div id="touch" class="touch">
+    <div id="stick" class="stick" aria-label="Joystick de movimiento"><i id="knob" class="knob"></i></div>
+    <div class="tbtns">
+      <button id="btnRun" class="tbtn" type="button">CORRER</button>
+      <button id="btnPick" class="tbtn pick" type="button">E</button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="card">
+      <div class="kicker">BOSQUE DE KURIHARA · DÍA 1</div>
+      <h1 id="endTitle">AMANECISTE</h1>
+      <p id="endSub">Aiko vio salir el sol entre los árboles.</p>
+      <div id="endStats" class="endStats"></div>
+      <button id="btnRestart" class="btn" type="button">Volver a jugar</button>
+      <div class="finePrint">Todos los sprites de Aiko son recortes de la hoja original, sin escalar ni redibujar.<br>No hay fotogramas de espaldas ni de descanso: esas animaciones no se inventaron.</div>
+    </div>
+  </div>
 </div>
-<div id="left"><div class="panel"><h3>Grupo</h3><div id="crew"></div></div></div>
-<div id="quest" class="panel"><h3>Objetivos</h3><div class="questtitle">Preparar el campamento</div><div id="q1" class="queststep">▢ Recolectar madera (0/8)</div><div id="q2" class="queststep">▢ Conseguir agua (0/3)</div><div id="q3" class="queststep">▢ Reparar la cerca (0/4)</div></div>
-<div id="bottom">
-<button class="action selected" data-action="move"><span class="icon">✥</span><span class="key">Mover</span></button>
-<button class="action" data-action="chop"><span class="icon">🪓</span><span class="key">Talar</span></button>
-<button class="action" data-action="mine"><span class="icon">⛏</span><span class="key">Picar</span></button>
-<button class="action" data-action="pick"><span class="icon">✋</span><span class="key">Recoger</span></button>
-<button class="action" data-action="build"><span class="icon">▥</span><span class="key">Construir</span></button>
-</div>
-<div id="info">Haz clic en el mapa para mover al explorador</div><button id="pause">Ⅱ</button><div id="toast">Madera recogida</div>
+<div id="rotateHint">Gira el dispositivo para ver el bosque en horizontal.</div>
+
 <script>
-const c=document.getElementById('game'),ctx=c.getContext('2d');let W,H,scale=1,ox=0,oy=0;
-const state={health:100,hunger:86,thirst:72,resources:24,wood:0,water:0,repair:0,action:'move',paused:false,time:8.33,day:3};
-const player={x:-10,y:130,tx:-10,ty:130,face:1,step:0};
-function resize(){const d=devicePixelRatio>1?2:1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);scale=Math.max(.65,Math.min(1.15,W/1100));ox=W/2;oy=H*.58}
-addEventListener('resize',resize);resize();
-const crew=[['🧔','Aron','Explorador','#89a65c'],['👩','Lina','Médica','#b79e69'],['🧑','Tomas','Constructor','#9b7e54']];
-document.getElementById('crew').innerHTML=crew.map(x=>`<div class="crew"><div class="portrait">${x[0]}</div><div><div class="crewname">${x[1]}</div><div class="crewstatus">● ${x[2]}</div></div></div>`).join('');
-function iso(x,y,z=0){return [ox+x*scale-(y*.78)*scale,oy+y*.38*scale-z*scale]}
-function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
-function tile(x,y,t){let [X,Y]=iso(x,y);let s=54*scale;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+s*.78,Y+s*.38);ctx.lineTo(X,Y+s*.76);ctx.lineTo(X-s*.78,Y+s*.38);ctx.closePath();let v=Math.sin(x*12+y*7)*5;let col=t==='water'?`rgb(${20+v},${92+v},${72+v})`:t==='road'?`rgb(${120+v},${105+v},${74+v})`:`rgb(${76+v},${105+v},${43+v})`;ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='rgba(30,55,25,.28)';ctx.stroke()}
-function drawTree(x,y,big=1){let [X,Y]=iso(x,y);let s=scale*big;ctx.save();ctx.translate(X,Y);ctx.fillStyle='#2a241a';ctx.beginPath();ctx.moveTo(-5*s,-10*s);ctx.lineTo(5*s,-10*s);ctx.lineTo(7*s,18*s);ctx.lineTo(-7*s,18*s);ctx.fill();for(let i=0;i<3;i++){let yy=-35*s+i*16*s,r=(27-i*3)*s;ctx.fillStyle=['#1c4c29','#276132','#39703a'][i];ctx.beginPath();ctx.moveTo(0,yy-18*s);ctx.lineTo(r,yy+17*s);ctx.lineTo(-r,yy+17*s);ctx.closePath();ctx.fill()}ctx.restore()}
-function drawRock(x,y){let[X,Y]=iso(x,y);ctx.fillStyle='#77786c';ctx.beginPath();ctx.moveTo(X-12*scale,Y);ctx.lineTo(X-8*scale,Y-13*scale);ctx.lineTo(X+7*scale,Y-15*scale);ctx.lineTo(X+14*scale,Y-3*scale);ctx.closePath();ctx.fill();ctx.strokeStyle='#55574d';ctx.stroke()}
-function drawTent(x,y){let[X,Y]=iso(x,y);ctx.save();ctx.translate(X,Y);ctx.fillStyle='#d0bd91';poly([[0,-42*scale],[38*scale,18*scale],[0,5*scale]],'#9c8053','#4e402c');poly([[0,-42*scale],[-38*scale,18*scale],[0,5*scale]],'#c3aa72','#4e402c');poly([[-38*scale,18*scale],[0,5*scale],[38*scale,18*scale],[0,29*scale]],'#75613f','#4e402c');ctx.fillStyle='#251d15';ctx.beginPath();ctx.moveTo(-8*scale,18*scale);ctx.lineTo(0,-2*scale);ctx.lineTo(9*scale,19*scale);ctx.closePath();ctx.fill();ctx.restore()}
-function drawPerson(x,y){let[X,Y]=iso(x,y);ctx.save();ctx.translate(X,Y);ctx.fillStyle='#17130f';ctx.beginPath();ctx.ellipse(0,2*scale,10*scale,5*scale,0,0,7);ctx.fill();ctx.fillStyle='#a77a51';ctx.beginPath();ctx.arc(0,-23*scale,7*scale,0,7);ctx.fill();ctx.fillStyle='#8a5a37';ctx.fillRect(-6*scale,-16*scale,12*scale,19*scale);ctx.fillStyle='#384b58';ctx.fillRect(-7*scale,0,5*scale,13*scale);ctx.fillRect(3*scale,0,5*scale,13*scale);ctx.fillStyle='#3b2a1d';ctx.fillRect(-9*scale,-17*scale,18*scale,5*scale);ctx.restore()}
-function drawCampfire(x,y){let[X,Y]=iso(x,y);ctx.fillStyle='#4d3521';ctx.beginPath();ctx.ellipse(X,Y,16*scale,7*scale,0,0,7);ctx.fill();ctx.fillStyle='#b66a2d';ctx.beginPath();ctx.moveTo(X,Y-2*scale);ctx.quadraticCurveTo(X-8*scale,Y-18*scale,X,Y-27*scale);ctx.quadraticCurveTo(X+12*scale,Y-15*scale,X,Y-2*scale);ctx.fill();ctx.fillStyle='#edc36a';ctx.beginPath();ctx.moveTo(X,Y-4*scale);ctx.quadraticCurveTo(X-4*scale,Y-13*scale,X,Y-20*scale);ctx.quadraticCurveTo(X+6*scale,Y-11*scale,X,Y-4*scale);ctx.fill()}
-function drawFence(){for(let i=-70;i<130;i+=25){let x=i,y=220-Math.abs(i)*.1;let[X,Y]=iso(x,y);ctx.fillStyle='#77583a';ctx.fillRect(X-3*scale,Y-24*scale,6*scale,28*scale);ctx.beginPath();ctx.moveTo(X-9*scale,Y-20*scale);ctx.lineTo(X+9*scale,Y-20*scale);ctx.lineTo(X+9*scale,Y-15*scale);ctx.lineTo(X-9*scale,Y-15*scale);ctx.fill()}}
-let objs=[];for(let i=0;i<18;i++)objs.push({type:'tree',x:-260+i*31+((i%3)*17),y:-100+(i%6)*29,big:.75+(i%4)*.08});objs.push({type:'tree',x:80,y:-180,big:1.2},{type:'tree',x:150,y:-130,big:1.1},{type:'rock',x:-180,y:30},{type:'rock',x:210,y:-20},{type:'tent',x:-45,y:-20},{type:'fire',x:35,y:55},{type:'fence'});
-function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#4e5f38';ctx.fillRect(0,0,W,H);
-for(let y=-260;y<300;y+=54*scale){}// ground
-for(let y=-260;y<300;y+=54){for(let x=-420;x<420;x+=54){let t='grass';if(y>205&&y<290)t='road';if(x>230&&y>20)t='grass';tile(x,y,t)}}
-// river
-ctx.save();ctx.globalAlpha=.88;ctx.fillStyle='#476f66';ctx.beginPath();ctx.moveTo(ox+230*scale,-20);ctx.bezierCurveTo(ox+290*scale,H*.2,ox+180*scale,H*.7,ox+260*scale,H+40);ctx.lineTo(ox+360*scale,H+40);ctx.bezierCurveTo(ox+280*scale,H*.7,ox+390*scale,H*.2,ox+330*scale,-20);ctx.closePath();ctx.fill();ctx.restore();
-objs.sort((a,b)=>a.y-b.y).forEach(o=>{if(o.type==='tree')drawTree(o.x,o.y,o.big);if(o.type==='rock')drawRock(o.x,o.y);if(o.type==='tent')drawTent(o.x,o.y);if(o.type==='fire')drawCampfire(o.x,o.y);if(o.type==='fence')drawFence()});
-player.step+=Math.hypot(player.tx-player.x,player.ty-player.y)>.5?.12:0;player.x+=(player.tx-player.x)*.075;player.y+=(player.ty-player.y)*.075;drawPerson(player.x,player.y);
-requestAnimationFrame(draw)}
-draw();
-function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1400)}
-function screenToMap(mx,my){return [(mx-ox)/scale+(my-oy)*(.78/.38)/scale,(my-oy)/(.38*scale)]}
-c.addEventListener('pointerdown',e=>{if(e.target!==c)return;let a=screenToMap(e.clientX,e.clientY);if(state.action==='move'){player.tx=Math.max(-220,Math.min(220,a[0]-a[1]*.38));player.ty=Math.max(-180,Math.min(230,a[1]-70));toast('Explorador en movimiento')}else if(state.action==='chop'){state.wood++;state.resources++;update();toast('Madera recogida');check()}else if(state.action==='mine'){state.resources+=2;update();toast('Piedra recogida')}else if(state.action==='pick'){state.resources++;update();toast('Suministro recogido')}else if(state.action==='build'){if(state.resources>=4){state.repair++;state.resources-=4;update();toast('Cerca reparada');check()}else toast('Necesitas más recursos')}});
-document.querySelectorAll('.action').forEach(b=>b.onclick=()=>{document.querySelectorAll('.action').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');state.action=b.dataset.action;let names={move:'Haz clic en el mapa para mover al explorador',chop:'Selecciona un árbol para talar',mine:'Selecciona una roca para picar',pick:'Selecciona objetos para recoger',build:'Usa 4 recursos para reparar'};document.getElementById('info').textContent=names[state.action]});
-function update(){document.getElementById('resources').textContent=state.resources;document.getElementById('health').textContent=state.health;document.getElementById('hunger').textContent=state.hunger+'%';document.getElementById('thirst').textContent=state.thirst;document.getElementById('q1').textContent=(state.wood>=8?'✓':'▢')+' Recolectar madera ('+Math.min(state.wood,8)+'/8)';document.getElementById('q1').className='queststep'+(state.wood>=8?' done':'');document.getElementById('q2').textContent=(state.water>=3?'✓':'▢')+' Conseguir agua ('+Math.min(state.water,3)+'/3)';document.getElementById('q2').className='queststep'+(state.water>=3?' done':'');document.getElementById('q3').textContent=(state.repair>=4?'✓':'▢')+' Reparar la cerca ('+Math.min(state.repair,4)+'/4)';document.getElementById('q3').className='queststep'+(state.repair>=4?' done':'')}
-function check(){if(state.wood>=8&&state.water>=3&&state.repair>=4)toast('¡Campamento preparado!')}
-setInterval(()=>{if(!state.paused){state.time+=.008;if(state.time>=24)state.time=0;if(state.time>=8.33){}document.getElementById('time').textContent=String(Math.floor(state.time)).padStart(2,'0')+':'+String(Math.floor((state.time%1)*60)).padStart(2,'0');state.hunger=Math.max(0,state.hunger-.004);document.getElementById('hunger').textContent=Math.floor(state.hunger)+'%'}},1000);
-document.getElementById('pause').onclick=()=>{state.paused=!state.paused;toast(state.paused?'Juego pausado':'Juego reanudado')};
-addEventListener('keydown',e=>{if(e.key==='1')document.querySelector('[data-action="move"]').click();if(e.key==='2')document.querySelector('[data-action="chop"]').click();if(e.key==='3')document.querySelector('[data-action="mine"]').click();if(e.key==='4')document.querySelector('[data-action="pick"]').click();if(e.key==='5')document.querySelector('[data-action="build"]').click();});
-</script></body></html>
+(() => {
+  'use strict';
+
+  const W = 640, H = 360, ZOOM = 1.22;
+  const VIEW_W = W / ZOOM, VIEW_H = H / ZOOM;
+  const WORLD = { w: 1400, h: 950 };
+  const CLEARING = { x: 700, y: 470, r: 174 };
+  const FIRE = { x: 700, y: 458 };
+  const POND = { x: 250, y: 640, r: 82 };
+  const DAY_SECONDS = 120;
+  const WALK_SPEED = 62, RUN_SPEED = 104;
+
+  const $ = id => document.getElementById(id);
+  const frameEl = $('frame'), canvas = $('game'), ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  // ------------------------------------------------------------------
+  // Animaciones: recortes reales de la hoja (filas 1,3,4,5,8,9).
+  // walk_up y rest NO existen en la hoja; se informa en lugar de inventar.
+  // ------------------------------------------------------------------
+  const FRAME_ROWS = { 1: 6, 3: 8, 4: 4, 5: 5, 8: 6, 9: 6 };
+  const ANIMS = {
+    idle:       { row: 1, fps: 6,  loop: true,  flip: false },
+    walk_down:  { row: 3, fps: 10, loop: true,  flip: false },
+    walk_left:  { row: 8, fps: 10, loop: true,  flip: false },
+    walk_right: { row: 8, fps: 10, loop: true,  flip: true  },
+    run:        { row: 5, fps: 12, loop: true,  flip: false },
+    pick_up:    { row: 4, fps: 8,  loop: false, flip: false }
+  };
+  const FRAME_ANCHOR = { x: 60, y: 118 };
+  const frames = {};
+  let loadedFrames = 0, totalFrames = 0;
+
+  function loadFrames() {
+    const jobs = [];
+    for (const [rowStr, count] of Object.entries(FRAME_ROWS)) {
+      const row = Number(rowStr);
+      frames[row] = [];
+      for (let c = 1; c <= count; c++) {
+        totalFrames++;
+        const img = new Image();
+        const done = () => { loadedFrames++; };
+        img.onload = done;
+        img.onerror = () => {
+          done();
+          console.error('No se pudo cargar el fotograma', row, c);
+        };
+        img.src = 'assets/aiko/frames/row' + String(row).padStart(2, '0') + '_col' + String(c).padStart(2, '0') + '.png';
+        frames[row].push(img);
+        jobs.push(img);
+      }
+    }
+    return Promise.all(jobs.map(img => new Promise(resolve => {
+      if (img.complete) return resolve();
+      img.addEventListener('load', resolve, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    })));
+  }
+
+  // ------------------------------------------------------------------
+  // Pixel art del escenario (árboles, hoguera, objetos). No es Aiko.
+  // ------------------------------------------------------------------
+  function makePx(w, h, draw) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    const P = (x, y, color) => { g.fillStyle = color; g.fillRect(Math.round(x), Math.round(y), 1, 1); };
+    const disk = (cx, cy, r, color) => {
+      g.fillStyle = color;
+      for (let y = cy - r; y <= cy + r; y++) {
+        for (let x = cx - r; x <= cx + r; x++) {
+          const dx = x - cx, dy = y - cy;
+          if (dx * dx + dy * dy <= r * r) g.fillRect(x, y, 1, 1);
+        }
+      }
+    };
+    const ellipse = (cx, cy, rx, ry, color) => {
+      g.fillStyle = color;
+      for (let y = cy - ry; y <= cy + ry; y++) {
+        for (let x = cx - rx; x <= cx + rx; x++) {
+          const dx = (x - cx) / rx, dy = (y - cy) / ry;
+          if (dx * dx + dy * dy <= 1) g.fillRect(x, y, 1, 1);
+        }
+      }
+    };
+    draw(g, P, disk, ellipse);
+    return c;
+  }
+
+  function makeTree(variant) {
+    const dark  = ['#173a2b', '#183b2a', '#1b3f2b'][variant];
+    const mid   = ['#23573a', '#255b3c', '#285f3c'][variant];
+    const light = ['#34714a', '#36754c', '#3a7a4e'][variant];
+    const bright= ['#4f8b59', '#518e5b', '#57935e'][variant];
+    return makePx(56, 84, (g, P, disk, ellipse) => {
+      ellipse(28, 80, 16, 5, 'rgba(8,20,13,.42)');
+      g.fillStyle = '#4a3223'; g.fillRect(24, 54, 8, 29);
+      g.fillStyle = '#352318'; g.fillRect(24, 54, 3, 29);
+      g.fillStyle = '#62452e'; g.fillRect(30, 54, 2, 27);
+      g.fillStyle = '#4a3223'; g.fillRect(21, 79, 5, 3); g.fillRect(30, 79, 5, 3);
+      g.fillStyle = '#3c281c'; g.fillRect(25, 77, 2, 6); g.fillRect(30, 76, 2, 6);
+      disk(28, 39, 22, dark);
+      disk(18, 34, 14, mid);
+      disk(38, 35, 15, mid);
+      disk(28, 24, 16, mid);
+      disk(22, 24, 11, light);
+      disk(35, 29, 11, light);
+      disk(25, 20, 8, bright);
+      disk(34, 25, 5, bright);
+      g.fillStyle = light; g.fillRect(20, 30, 4, 3); g.fillRect(37, 39, 3, 3);
+      g.fillStyle = dark; g.fillRect(29, 42, 2, 4); g.fillRect(17, 51, 7, 4); g.fillRect(36, 50, 6, 4);
+      g.fillStyle = bright; g.fillRect(14, 27, 3, 2); g.fillRect(41, 21, 3, 2); g.fillRect(28, 13, 3, 2);
+      g.fillStyle = mid; g.fillRect(9, 39, 4, 4); g.fillRect(44, 40, 4, 4); g.fillRect(21, 47, 5, 3);
+      // ramitas y bayas oscuras
+      g.fillStyle = '#143023'; g.fillRect(12, 43, 2, 2); g.fillRect(42, 31, 2, 2); g.fillRect(30, 27, 2, 2);
+    });
+  }
+
+  function makeShadow() {
+    return makePx(32, 12, (g, P, disk, ellipse) => ellipse(16, 6, 14, 4, 'rgba(7,16,10,.34)'));
+  }
+
+  function makePickup(kind) {
+    return makePx(20, 20, (g, P, disk, ellipse) => {
+      if (kind === 'wood') {
+        g.fillStyle = '#52351f'; g.fillRect(3, 11, 12, 4);
+        g.fillStyle = '#865d38'; g.fillRect(4, 8, 12, 5);
+        g.fillStyle = '#b08451'; g.fillRect(6, 8, 7, 2);
+        g.fillStyle = '#6c472b'; g.fillRect(6, 14, 9, 3);
+        g.fillStyle = '#c69f6c'; g.fillRect(2, 8, 2, 5); g.fillRect(16, 8, 2, 5);
+        g.fillStyle = '#d6b37d'; g.fillRect(2, 9, 1, 2); g.fillRect(16, 9, 1, 2);
+        g.fillStyle = '#3f2818'; g.fillRect(10, 11, 1, 3);
+      } else if (kind === 'berries') {
+        disk(10, 11, 6, '#275d3a');
+        disk(8, 9, 4, '#3e7c4c');
+        disk(12, 11, 4, '#326b43');
+        g.fillStyle = '#d94e58'; g.fillRect(5, 9, 3, 3); g.fillRect(9, 12, 3, 3);
+        g.fillStyle = '#b6356c'; g.fillRect(11, 7, 3, 3); g.fillRect(6, 13, 2, 2);
+        g.fillStyle = '#f07a62'; g.fillRect(13, 12, 2, 2);
+        g.fillStyle = '#7eaf5b'; g.fillRect(9, 5, 2, 3); g.fillRect(11, 4, 2, 2);
+        g.fillStyle = '#eb9aa0'; g.fillRect(5, 9, 1, 1); g.fillRect(11, 7, 1, 1);
+      } else {
+        g.fillStyle = '#accfd2'; g.fillRect(8, 3, 4, 3);
+        g.fillStyle = '#6baeb5'; g.fillRect(7, 5, 6, 3);
+        g.fillStyle = '#438694'; g.fillRect(5, 7, 10, 9);
+        g.fillStyle = '#8fcfd2'; g.fillRect(6, 9, 3, 5);
+        g.fillStyle = '#316777'; g.fillRect(12, 9, 2, 5);
+        g.fillStyle = '#27505e'; g.fillRect(8, 15, 5, 2);
+        g.fillStyle = '#d9f0ef'; g.fillRect(7, 9, 1, 2);
+        g.fillStyle = '#356d7c'; g.fillRect(5, 9, 1, 7);
+      }
+    });
+  }
+
+  function makeFireBase() {
+    return makePx(34, 40, (g, P, disk, ellipse) => {
+      ellipse(17, 35, 14, 4, 'rgba(10,8,5,.35)');
+      disk(17, 34, 13, '#4a4639');
+      disk(17, 33, 10, '#32271e');
+      for (let i = 0; i < 7; i++) {
+        const a = i / 7 * Math.PI * 2;
+        disk(17 + Math.round(Math.cos(a) * 10), 33 + Math.round(Math.sin(a) * 3.5), 2, i % 2 ? '#7d7b6e' : '#66645a');
+      }
+      g.fillStyle = '#5a3a22'; g.fillRect(9, 28, 16, 4);
+      g.fillStyle = '#714827'; g.fillRect(12, 25, 4, 9);
+      g.fillStyle = '#4c2f1d'; g.fillRect(18, 25, 4, 9);
+      g.fillStyle = '#c95a23'; g.fillRect(12, 21, 10, 8);
+      g.fillStyle = '#e87a26'; g.fillRect(14, 15, 7, 12);
+      g.fillStyle = '#f2a535'; g.fillRect(16, 9, 4, 13);
+      g.fillStyle = '#f6c85a'; g.fillRect(17, 5, 2, 10);
+      g.fillStyle = '#ffe08c'; g.fillRect(16, 18, 3, 6);
+      g.fillStyle = '#fdde70'; g.fillRect(15, 30, 5, 2);
+    });
+  }
+
+  const treeSprites = [makeTree(0), makeTree(1), makeTree(2)];
+  const pickupSprites = { wood: makePickup('wood'), berries: makePickup('berries'), water: makePickup('water') };
+  const shadowSprite = makeShadow();
+  const fireSprite = makeFireBase();
+
+  // ------------------------------------------------------------------
+  // Fondo pixel art, pre-renderizado sobre un lienzo del tamaño del mundo.
+  // ------------------------------------------------------------------
+  function mulberry32(seed) {
+    return function() {
+      let t = seed += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function pixelDisc(g, cx, cy, r, color, step = 2) {
+    g.fillStyle = color;
+    for (let y = cy - r; y <= cy + r; y += step) {
+      const dy = (y - cy) / r;
+      const half = Math.sqrt(Math.max(0, 1 - dy * dy)) * r;
+      g.fillRect(Math.round(cx - half), y, Math.round(half * 2), step);
+    }
+  }
+
+  function buildGround() {
+    const c = document.createElement('canvas');
+    c.width = WORLD.w; c.height = WORLD.h;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    const rng = mulberry32(1907);
+
+    g.fillStyle = '#4f783b'; g.fillRect(0, 0, WORLD.w, WORLD.h);
+    // bloques de hierba
+    const grassCols = ['#54803e', '#4a7337', '#5b8944', '#436a34', '#5f8d47'];
+    for (let i = 0; i < 5200; i++) {
+      const x = Math.floor(rng() * (WORLD.w / 4)) * 4;
+      const y = Math.floor(rng() * (WORLD.h / 4)) * 4;
+      g.fillStyle = grassCols[Math.floor(rng() * grassCols.length)];
+      g.fillRect(x, y, 4 + Math.floor(rng() * 2) * 4, 4);
+    }
+    // matas y briznas
+    for (let i = 0; i < 1300; i++) {
+      const x = Math.floor(rng() * (WORLD.w - 10));
+      const y = Math.floor(rng() * (WORLD.h - 10));
+      g.fillStyle = rng() > .45 ? '#6f9c50' : '#365e31';
+      g.fillRect(x, y, 2, 5); g.fillRect(x + 3, y + 1, 2, 4); g.fillRect(x - 2, y + 2, 2, 3);
+    }
+    // sendero de entrada
+    for (let y = 560; y < WORLD.h + 20; y += 4) {
+      const x = 700 + Math.sin(y * 0.015) * 30;
+      pixelDisc(g, x, y, 38, '#726647', 4);
+      pixelDisc(g, x - 5, y + 2, 27, '#81734f', 4);
+    }
+    // claro de tierra
+    pixelDisc(g, CLEARING.x, CLEARING.y, 188, '#827651', 4);
+    pixelDisc(g, CLEARING.x - 4, CLEARING.y + 3, 172, '#8f8158', 4);
+    pixelDisc(g, CLEARING.x + 8, CLEARING.y - 4, 126, '#988a60', 4);
+    for (let i = 0; i < 260; i++) {
+      const a = rng() * Math.PI * 2, r = rng() * 168;
+      const x = CLEARING.x + Math.cos(a) * r, y = CLEARING.y + Math.sin(a) * r * .78;
+      g.fillStyle = rng() > .5 ? '#7e714d' : '#a09267';
+      g.fillRect(Math.round(x), Math.round(y), 4 + Math.floor(rng() * 4), 2);
+    }
+    // borde orgánico del claro
+    for (let i = 0; i < 46; i++) {
+      const a = rng() * Math.PI * 2, r = 178 + rng() * 10;
+      const x = CLEARING.x + Math.cos(a) * r, y = CLEARING.y + Math.sin(a) * r * .8;
+      pixelDisc(g, x, y, 7 + Math.floor(rng() * 7), rng() > .5 ? '#7c704d' : '#5a8141', 2);
+    }
+    // estanque al oeste
+    pixelDisc(g, POND.x, POND.y, 92, '#6b6549', 2);
+    pixelDisc(g, POND.x, POND.y, 82, '#315e6d', 2);
+    pixelDisc(g, POND.x - 3, POND.y - 2, 72, '#3d7480', 2);
+    pixelDisc(g, POND.x - 10, POND.y - 6, 55, '#477f88', 2);
+    for (let i = 0; i < 26; i++) {
+      const x = POND.x + (rng() - .5) * 112, y = POND.y + (rng() - .5) * 112;
+      if (Math.hypot(x - POND.x, y - POND.y) > 70) continue;
+      g.fillStyle = 'rgba(137,194,190,.55)';
+      g.fillRect(Math.round(x), Math.round(y), 8 + Math.floor(rng() * 10), 2);
+    }
+    // nenúfares
+    for (const [ox, oy] of [[-28, 12], [24, -26], [8, 30]]) {
+      pixelDisc(g, POND.x + ox, POND.y + oy, 7, '#3f713e', 1);
+      g.fillStyle = '#294e31'; g.fillRect(POND.x + ox, POND.y + oy, 6, 1);
+      g.fillStyle = '#f1d9b2'; g.fillRect(POND.x + ox - 2, POND.y + oy - 3, 3, 3);
+    }
+    // juncos
+    for (let i = 0; i < 26; i++) {
+      const a = rng() * Math.PI * 2, r = 84 + rng() * 12;
+      const x = POND.x + Math.cos(a) * r, y = POND.y + Math.sin(a) * r * .82;
+      g.fillStyle = '#3e6d3e'; g.fillRect(Math.round(x), Math.round(y) - 8, 2, 9);
+      g.fillStyle = '#8a6f42'; g.fillRect(Math.round(x), Math.round(y) - 10, 2, 4);
+    }
+    // flores silvestres
+    for (let i = 0; i < 420; i++) {
+      const x = Math.floor(rng() * (WORLD.w - 30)) + 12, y = Math.floor(rng() * (WORLD.h - 30)) + 12;
+      if (Math.hypot(x - POND.x, y - POND.y) < 100) continue;
+      const kind = Math.floor(rng() * 4);
+      if (kind === 0) {
+        g.fillStyle = '#315f34'; g.fillRect(x, y, 2, 5);
+        g.fillStyle = '#efd074'; g.fillRect(x - 2, y - 2, 6, 3); g.fillRect(x, y - 4, 2, 7);
+        g.fillStyle = '#c87935'; g.fillRect(x, y - 1, 2, 2);
+      } else if (kind === 1) {
+        g.fillStyle = '#f0e8d4'; g.fillRect(x - 2, y, 2, 2); g.fillRect(x + 2, y, 2, 2); g.fillRect(x, y - 2, 2, 2); g.fillRect(x, y + 2, 2, 2);
+        g.fillStyle = '#e4b147'; g.fillRect(x, y, 2, 2);
+      } else if (kind === 2) {
+        g.fillStyle = '#6c91b3'; g.fillRect(x - 1, y - 1, 4, 4); g.fillStyle = '#d2ddeb'; g.fillRect(x, y, 2, 2);
+      } else {
+        g.fillStyle = '#35673a'; g.fillRect(x, y, 2, 6); g.fillRect(x + 3, y + 2, 2, 4);
+      }
+    }
+    // piedras dispersas
+    for (let i = 0; i < 75; i++) {
+      const x = Math.floor(rng() * (WORLD.w - 40)) + 20, y = Math.floor(rng() * (WORLD.h - 40)) + 20;
+      if (Math.hypot(x - CLEARING.x, y - CLEARING.y) < 170) continue;
+      g.fillStyle = '#6d6b5e'; g.fillRect(x, y, 7, 4); g.fillRect(x + 2, y - 2, 4, 2);
+      g.fillStyle = '#8f8b79'; g.fillRect(x + 2, y - 2, 3, 2);
+    }
+    return c;
+  }
+
+  const groundCanvas = buildGround();
+
+  // ------------------------------------------------------------------
+  // Mundo: árboles, objetos y colisiones.
+  // ------------------------------------------------------------------
+  const FIXED_TREES = [
+    { x: 508, y: 500, v: 0 }, { x: 894, y: 474, v: 1 }, { x: 560, y: 596, v: 2 },
+    { x: 850, y: 608, v: 1 }, { x: 514, y: 380, v: 1 }, { x: 906, y: 360, v: 0 },
+    { x: 470, y: 650, v: 2 }, { x: 936, y: 540, v: 2 }
+  ];
+  const PICKUP_SPOTS = [
+    { x: 610, y: 512, kind: 'wood' }, { x: 792, y: 514, kind: 'wood' },
+    { x: 648, y: 604, kind: 'wood' }, { x: 768, y: 606, kind: 'wood' },
+    { x: 598, y: 450, kind: 'berries' }, { x: 806, y: 442, kind: 'berries' },
+    { x: 742, y: 630, kind: 'berries' },
+    { x: 756, y: 408, kind: 'water' }, { x: 626, y: 578, kind: 'water' }
+  ];
+  const PICKUP_LABEL = { wood: 'Recoger madera', berries: 'Recoger bayas', water: 'Recoger agua' };
+  const PICKUP_TOAST = { wood: 'Madera recogida', berries: 'Bayas recogidas · +26 hambre', water: 'Agua recogida · +30 sed' };
+
+  let trees = [];
+  let obstacles = [];
+  let pickups = [];
+  let fireflies = [];
+  let state, player, cam;
+  let animElapsed = 0, nearPickup = null, worldTime = 0;
+  let toastText = '', toastTimer = 0, toastQueue = [];
+  let upNoticeShown = false, coldNoticeShown = false;
+  let winChimePlayed = false;
+  let audioCtx = null;
+
+  function distance(ax, ay, bx, by) { return Math.hypot(ax - bx, ay - by); }
+
+  function buildWorld() {
+    const rng = mulberry32(4242);
+    trees = FIXED_TREES.map(t => ({ ...t }));
+    let attempts = 0;
+    const TARGET_TREES = 52;
+    while (trees.length < TARGET_TREES && attempts < 4000) {
+      attempts++;
+      const x = 34 + rng() * (WORLD.w - 68);
+      const y = 92 + rng() * (WORLD.h - 132);
+      if (distance(x, y, CLEARING.x, CLEARING.y) < 192) continue;
+      if (distance(x, y, POND.x, POND.y) < 116) continue;
+      if (y > 560) {
+        const pathX = 700 + Math.sin(y * 0.015) * 30;
+        if (Math.abs(x - pathX) < 62) continue;
+      }
+      let ok = true;
+      for (const t of trees) {
+        if (distance(x, y, t.x, t.y) < 60) { ok = false; break; }
+      }
+      if (!ok) continue;
+      trees.push({ x, y, v: Math.floor(rng() * 3) });
+    }
+    obstacles = trees.map(t => ({ x: t.x, y: t.y, r: 10 }));
+    obstacles.push({ x: FIRE.x, y: FIRE.y + 1, r: 14 });
+    pickups = PICKUP_SPOTS.map((p, i) => ({ ...p, taken: false, seed: i * 1.7 }));
+    fireflies = [];
+    for (let i = 0; i < 30; i++) {
+      fireflies.push({
+        x: 100 + rng() * (WORLD.w - 200),
+        y: 100 + rng() * (WORLD.h - 200),
+        phase: rng() * Math.PI * 2,
+        drift: 6 + rng() * 10
+      });
+    }
+  }
+
+  function resetGame() {
+    buildWorld();
+    state = {
+      health: 100, hunger: 80, thirst: 76, stamina: 100,
+      wood: 0, berries: 0, water: 0,
+      t: 0, over: false, won: false
+    };
+    player = {
+      x: 752, y: 560, face: 'down', anim: 'idle', flip: false,
+      lock: 0, pickTarget: null, collectedCount: 0, speed: 0
+    };
+    cam = {
+      x: clamp(player.x - 24, VIEW_W / 2, WORLD.w - VIEW_W / 2),
+      y: clamp(player.y - 60, VIEW_H / 2, WORLD.h - VIEW_H / 2)
+    };
+    animElapsed = 0; nearPickup = null; worldTime = 0;
+    toastText = ''; toastTimer = 0; toastQueue = [];
+    upNoticeShown = false; coldNoticeShown = false; winChimePlayed = false;
+    $('end').classList.add('hidden');
+    $('prompt').classList.add('hidden');
+    $('toast').classList.remove('show');
+    updateHUD();
+    showToast('Sobrevive hasta el amanecer', 2.6);
+  }
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function resolveCollisions() {
+    for (let pass = 0; pass < 2; pass++) {
+      for (const ob of obstacles) {
+        const dx = player.x - ob.x, dy = (player.y - 3) - ob.y;
+        const rr = ob.r + 8;
+        const d = Math.hypot(dx, dy);
+        if (d < rr) {
+          const push = (rr - d) / (d || 1);
+          player.x += dx * push;
+          player.y += dy * push;
+        }
+      }
+    }
+    player.x = clamp(player.x, 18, WORLD.w - 18);
+    player.y = clamp(player.y, 36, WORLD.h - 12);
+  }
+
+  // ------------------------------------------------------------------
+  // Entrada: teclado y táctil.
+  // ------------------------------------------------------------------
+  const keys = new Set();
+  const touchVec = { x: 0, y: 0 };
+  let touchRun = false;
+
+  function initInput() {
+    window.addEventListener('keydown', e => {
+      const code = e.code;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) e.preventDefault();
+      if (e.repeat) { keys.add(code); return; }
+      keys.add(code);
+      if (code === 'KeyE') handleInteract();
+      else if (code === 'KeyR') handleRest();
+      else if (code === 'Enter' && state.over) resetGame();
+      ensureAudio();
+    });
+    window.addEventListener('keyup', e => keys.delete(e.code));
+    window.addEventListener('blur', () => { keys.clear(); touchVec.x = 0; touchVec.y = 0; touchRun = false; });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) keys.clear(); });
+
+    const isTouch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 || /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+    if (isTouch) frameEl.classList.add('touchOn');
+
+    const stick = $('stick'), knob = $('knob');
+    let stickId = null;
+    const updateStick = e => {
+      const r = stick.getBoundingClientRect();
+      let dx = e.clientX - (r.left + r.width / 2);
+      let dy = e.clientY - (r.top + r.height / 2);
+      const max = r.width * 0.34;
+      const len = Math.hypot(dx, dy);
+      if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+      touchVec.x = dx / max; touchVec.y = dy / max;
+      knob.style.transform = 'translate(calc(-50% + ' + dx.toFixed(1) + 'px), calc(-50% + ' + dy.toFixed(1) + 'px))';
+    };
+    const endStick = e => {
+      if (e.pointerId !== stickId) return;
+      stickId = null; touchVec.x = 0; touchVec.y = 0;
+      knob.style.transform = 'translate(-50%,-50%)';
+    };
+    stick.addEventListener('pointerdown', e => {
+      e.preventDefault(); stickId = e.pointerId;
+      try { stick.setPointerCapture(e.pointerId); } catch (_) {}
+      updateStick(e); ensureAudio();
+    });
+    stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) updateStick(e); });
+    stick.addEventListener('pointerup', endStick);
+    stick.addEventListener('pointercancel', endStick);
+
+    const btnRun = $('btnRun');
+    const setRun = on => { touchRun = on; btnRun.classList.toggle('active', on); };
+    btnRun.addEventListener('pointerdown', e => { e.preventDefault(); setRun(true); ensureAudio(); });
+    btnRun.addEventListener('pointerup', () => setRun(false));
+    btnRun.addEventListener('pointercancel', () => setRun(false));
+    btnRun.addEventListener('pointerleave', () => setRun(false));
+    $('btnPick').addEventListener('pointerdown', e => { e.preventDefault(); handleInteract(); ensureAudio(); });
+    $('btnRestart').addEventListener('click', () => resetGame());
+    canvas.addEventListener('pointerdown', e => {
+      // En pantallas táctiles, tocar el mundo también intenta recoger.
+      if (frameEl.classList.contains('touchOn')) { handleInteract(); ensureAudio(); }
+    });
+  }
+
+  function getInputVector() {
+    let x = 0, y = 0;
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) x -= 1;
+    if (keys.has('KeyD') || keys.has('ArrowRight')) x += 1;
+    if (keys.has('KeyW') || keys.has('ArrowUp')) y -= 1;
+    if (keys.has('KeyS') || keys.has('ArrowDown')) y += 1;
+    x += touchVec.x; y += touchVec.y;
+    const len = Math.hypot(x, y);
+    if (len > 1) { x /= len; y /= len; }
+    return { x, y, len: Math.min(1, len) };
+  }
+
+  // ------------------------------------------------------------------
+  // Animación de Aiko (recortes reales, sin deformar).
+  // ------------------------------------------------------------------
+  function setAnim(name, forceReset = false) {
+    const a = ANIMS[name];
+    player.anim = name;
+    player.flip = a.flip;
+    if (forceReset) animElapsed = 0;
+  }
+
+  function updateAikoAnimation(dt, moving, running) {
+    if (player.lock > 0) {
+      setAnim('pick_up');
+      animElapsed += dt;
+      player.lock -= dt;
+      if (player.pickTarget && player.lock <= 0.25) {
+        collectPickup(player.pickTarget);
+        player.pickTarget = null;
+      }
+      return;
+    }
+    if (!moving) {
+      if (player.anim !== 'idle') setAnim('idle');
+      player.flip = false;
+      animElapsed += dt;
+      return;
+    }
+    if (player.face === 'left' || player.face === 'right') {
+      const want = player.face === 'right' ? 'walk_right' : 'walk_left';
+      if (player.anim !== want) setAnim(want);
+      animElapsed += dt * (running ? 1.55 : 1);
+    } else if (player.face === 'down') {
+      const want = running ? 'run' : 'walk_down';
+      if (player.anim !== want) setAnim(want);
+      animElapsed += dt;
+    } else {
+      // No hay sprites de espaldas en la hoja: se informa y se usa idle.
+      if (player.anim !== 'idle') setAnim('idle');
+      player.flip = false;
+      animElapsed += dt;
+      if (!upNoticeShown) {
+        upNoticeShown = true;
+        showToast('Caminar hacia arriba: la hoja no trae sprites de espaldas', 2.8);
+      }
+    }
+  }
+
+  function currentFrameImage() {
+    const a = ANIMS[player.anim] || ANIMS.idle;
+    const rowFrames = frames[a.row];
+    if (!rowFrames || !rowFrames.length) return null;
+    let index;
+    if (a.loop) {
+      index = Math.floor(animElapsed * a.fps) % rowFrames.length;
+    } else {
+      index = Math.min(rowFrames.length - 1, Math.floor(animElapsed * a.fps));
+    }
+    return rowFrames[index];
+  }
+
+  // ------------------------------------------------------------------
+  // Interacción, recogida y descanso.
+  // ------------------------------------------------------------------
+  function findNearPickup() {
+    if (!player || state.over) return null;
+    let best = null, bestD = 42;
+    for (const p of pickups) {
+      if (p.taken) continue;
+      const d = distance(p.x, p.y, player.x, player.y - 12);
+      if (d < bestD) { bestD = d; best = p; }
+    }
+    return best;
+  }
+
+  function handleInteract() {
+    if (!state || state.over || player.lock > 0) return null;
+    const target = findNearPickup();
+    if (!target) {
+      // Animación de mano al aire si no hay objeto cerca.
+      player.lock = 0.42;
+      player.pickTarget = null;
+      setAnim('pick_up', true);
+      return null;
+    }
+    player.lock = 0.5;
+    player.pickTarget = target;
+    player.anim = 'pick_up';
+    player.flip = false;
+    animElapsed = 0;
+    sfx('pick');
+    return target;
+  }
+
+  function collectPickup(p) {
+    if (!p || p.taken) return;
+    p.taken = true;
+    player.collectedCount++;
+    if (p.kind === 'wood') {
+      state.wood++;
+      state.stamina = Math.min(100, state.stamina + 4);
+    } else if (p.kind === 'berries') {
+      state.berries++;
+      state.hunger = Math.min(100, state.hunger + 26);
+      state.health = Math.min(100, state.health + 3);
+    } else if (p.kind === 'water') {
+      state.water++;
+      state.thirst = Math.min(100, state.thirst + 30);
+    }
+    showToast(PICKUP_TOAST[p.kind], 1.8);
+    updateHUD();
+  }
+
+  function handleRest() {
+    if (!state || state.over) return;
+    showToast('Descansar: la hoja no contiene fotogramas de descanso; no se inventa la pose', 2.8);
+  }
+
+  // ------------------------------------------------------------------
+  // Tiempo, fases, supervivencia.
+  // ------------------------------------------------------------------
+  function smoothstep(a, b, x) {
+    const u = clamp((x - a) / (b - a), 0, 1);
+    return u * u * (3 - 2 * u);
+  }
+
+  function getPhase(t) {
+    if (t < 42) return { dark: 0, label: 'DÍA 1 · MAÑANA', orb: '', night: false, tint: null, tintAlpha: 0 };
+    if (t < 58) {
+      const u = (t - 42) / 16;
+      return { dark: 0.53 * smoothstep(0, 1, u), label: 'ATARDECER', orb: 'dusk', night: false, tint: [185, 91, 43], tintAlpha: 0.12 * (1 - u * 0.65) };
+    }
+    if (t < 100) return { dark: 0.56, label: 'NOCHE 1', orb: 'moon', night: true, tint: [26, 39, 78], tintAlpha: 0.05 };
+    if (t < 116) {
+      const u = (t - 100) / 16;
+      return { dark: 0.56 * (1 - smoothstep(0, 1, u)), label: 'AMANECER', orb: 'dusk', night: u < 0.55, tint: [221, 133, 82], tintAlpha: 0.12 * (1 - u) };
+    }
+    return { dark: 0, label: 'AMANECER', orb: '', night: false, tint: null, tintAlpha: 0 };
+  }
+
+  function updateSurvival(dt, moving, running) {
+    state.hunger = Math.max(0, state.hunger - 0.15 * dt);
+    state.thirst = Math.max(0, state.thirst - 0.18 * dt);
+    if (running && moving) {
+      state.stamina = Math.max(0, state.stamina - 9.0 * dt);
+    } else {
+      state.stamina = Math.min(100, state.stamina + 10.0 * dt);
+    }
+    const phase = getPhase(state.t);
+    const nearFire = distance(player.x, player.y, FIRE.x, FIRE.y) < 178;
+    if (phase.night && !nearFire) {
+      state.health -= 0.55 * dt;
+      if (!coldNoticeShown) {
+        coldNoticeShown = true;
+        showToast('La noche es fría lejos de la hoguera', 2.4);
+      }
+    }
+    if (phase.night && nearFire && !moving && state.hunger > 15 && state.thirst > 15) {
+      state.health = Math.min(100, state.health + 0.6 * dt);
+    }
+    if (state.hunger <= 0) state.health -= 1.5 * dt;
+    if (state.thirst <= 0) state.health -= 1.8 * dt;
+    state.health = clamp(state.health, 0, 100);
+    updateHUD();
+  }
+
+  // ------------------------------------------------------------------
+  // Actualización.
+  // ------------------------------------------------------------------
+  function update(dt) {
+    if (!state) return;
+    worldTime += dt;
+    updateToast(dt);
+    if (state.over) return;
+
+    state.t = Math.min(DAY_SECONDS, state.t + dt);
+    const input = getInputVector();
+    const wantsRun = keys.has('ShiftLeft') || keys.has('ShiftRight') || touchRun;
+    const moving = input.len > 0.08 && player.lock <= 0;
+    const running = moving && wantsRun && state.stamina > 1.5;
+    player.speed = running ? RUN_SPEED : WALK_SPEED;
+
+    if (moving) {
+      if (Math.abs(input.x) > Math.abs(input.y) * 1.05) player.face = input.x < 0 ? 'left' : 'right';
+      else player.face = input.y < 0 ? 'up' : 'down';
+      const nx = player.x + input.x * player.speed * dt;
+      const ny = player.y + input.y * player.speed * dt;
+      player.x = nx; player.y = ny;
+    }
+    resolveCollisions();
+
+    updateAikoAnimation(dt, moving, running);
+    updateSurvival(dt, moving, running);
+
+    // objetivo táctil
+    const target = findNearPickup();
+    if (target !== nearPickup) {
+      nearPickup = target;
+      if (nearPickup) {
+        $('promptText').textContent = PICKUP_LABEL[nearPickup.kind];
+        $('prompt').classList.remove('hidden');
+      } else {
+        $('prompt').classList.add('hidden');
+      }
+    }
+
+    // cámara suavizada (deja ver el terreno por delante de Aiko)
+    const tx = clamp(player.x - 24, VIEW_W / 2, WORLD.w - VIEW_W / 2);
+    const ty = clamp(player.y - 60, VIEW_H / 2, WORLD.h - VIEW_H / 2);
+    const k = 1 - Math.exp(-dt * 6.5);
+    cam.x += (tx - cam.x) * k;
+    cam.y += (ty - cam.y) * k;
+
+    if (state.health <= 0) endGame(false);
+    else if (state.t >= DAY_SECONDS) endGame(true);
+  }
+
+  function updateToast(dt) {
+    const toast = $('toast');
+    if (toastTimer > 0) {
+      toastTimer -= dt;
+      if (toastTimer <= 0) {
+        toast.classList.remove('show');
+        if (toastQueue.length) {
+          const next = toastQueue.shift();
+          toast.textContent = next.text;
+          toast.classList.add('show');
+          toastTimer = next.duration;
+        }
+      }
+    } else if (toastQueue.length) {
+      const next = toastQueue.shift();
+      toast.textContent = next.text;
+      toast.classList.add('show');
+      toastTimer = next.duration;
+    }
+  }
+
+  function showToast(text, duration = 2.2) {
+    const toast = $('toast');
+    if (toastTimer > 0) {
+      if (toastQueue.length < 2) toastQueue.push({ text, duration });
+      return;
+    }
+    toast.textContent = text;
+    toast.classList.add('show');
+    toastTimer = duration;
+  }
+
+  const hudRefs = {
+    health: $('barHealth'), hunger: $('barHunger'), thirst: $('barThirst'), stamina: $('barStamina'),
+    wrapHealth: $('wrapHealth'), wrapHunger: $('wrapHunger'), wrapThirst: $('wrapThirst'),
+    clock: $('clock'), phase: $('phaseLabel'), orb: $('orb'), timeFill: $('timeFill'),
+    wood: $('woodCount'), berries: $('berryCount'), water: $('waterCount')
+  };
+  let lastHudT = -1;
+  function updateHUD(force = false) {
+    if (!state) return;
+    hudRefs.health.style.width = state.health.toFixed(1) + '%';
+    hudRefs.hunger.style.width = state.hunger.toFixed(1) + '%';
+    hudRefs.thirst.style.width = state.thirst.toFixed(1) + '%';
+    hudRefs.stamina.style.width = state.stamina.toFixed(1) + '%';
+    hudRefs.wrapHealth.classList.toggle('low', state.health < 28);
+    hudRefs.wrapHunger.classList.toggle('low', state.hunger < 20);
+    hudRefs.wrapThirst.classList.toggle('low', state.thirst < 20);
+
+    const remaining = Math.max(0, Math.ceil(DAY_SECONDS - state.t));
+    const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const ss = String(remaining % 60).padStart(2, '0');
+    hudRefs.clock.textContent = mm + ':' + ss;
+    const phase = getPhase(state.t);
+    hudRefs.phase.textContent = phase.label;
+    hudRefs.orb.className = 'orb ' + phase.orb;
+    hudRefs.timeFill.style.width = ((state.t / DAY_SECONDS) * 100).toFixed(1) + '%';
+    hudRefs.wood.textContent = state.wood;
+    hudRefs.berries.textContent = state.berries;
+    hudRefs.water.textContent = state.water;
+  }
+
+  function endGame(won) {
+    if (state.over) return;
+    state.over = true;
+    state.won = won;
+    $('prompt').classList.add('hidden');
+    $('endTitle').textContent = won ? 'AMANECISTE' : 'LA NOCHE TE ALCANZÓ';
+    $('endSub').textContent = won
+      ? 'Aiko vio salir el sol entre los árboles de Kurihara.'
+      : 'El frío y el cansancio pudieron con Aiko. La hoguera la espera para intentarlo de nuevo.';
+    const gathered = state.wood + state.berries + state.water;
+    $('endStats').innerHTML =
+      '<span>SUMINISTROS ' + gathered + '/' + PICKUP_SPOTS.length + '</span>' +
+      '<span>VIDA ' + Math.ceil(state.health) + '%</span>' +
+      '<span>MADERA ' + state.wood + ' · BAYAS ' + state.berries + ' · AGUA ' + state.water + '</span>';
+    $('end').classList.remove('hidden');
+    sfx(won ? 'win' : 'lose');
+  }
+
+  // ------------------------------------------------------------------
+  // Sonido sintetizado muy ligero (sin archivos externos).
+  // ------------------------------------------------------------------
+  function ensureAudio() {
+    if (audioCtx) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    } catch (_) { audioCtx = null; }
+  }
+  function sfx(type) {
+    if (!audioCtx) return;
+    try {
+      const now = audioCtx.currentTime;
+      const notes = type === 'pick' ? [520, 720] : type === 'win' ? [392, 523, 659, 784] : type === 'lose' ? [220, 164] : [440];
+      notes.forEach((freq, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type === 'lose' ? 'sawtooth' : 'triangle';
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.055, now + i * 0.09 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.22);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.24);
+      });
+    } catch (_) {}
+  }
+
+  // ------------------------------------------------------------------
+  // Dibujo.
+  // ------------------------------------------------------------------
+  const lightCanvas = document.createElement('canvas');
+  lightCanvas.width = W; lightCanvas.height = H;
+  const lctx = lightCanvas.getContext('2d');
+
+  function toScreenX(wx) { return (wx - cam.x) * ZOOM + W / 2; }
+  function toScreenY(wy) { return (wy - cam.y) * ZOOM + H / 2; }
+
+  function drawWorld(now) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#4f783b'; ctx.fillRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = false;
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(ZOOM, ZOOM);
+    ctx.translate(-cam.x, -cam.y);
+    ctx.drawImage(groundCanvas, 0, 0);
+
+    const drawables = [];
+    for (const t of trees) drawables.push({ y: t.y, type: 'tree', ref: t });
+    for (const p of pickups) if (!p.taken) drawables.push({ y: p.y, type: 'pickup', ref: p });
+    drawables.push({ y: FIRE.y + 2, type: 'fire', ref: FIRE });
+    drawables.push({ y: player.y, type: 'player', ref: player });
+    drawables.sort((a, b) => a.y - b.y);
+
+    for (const d of drawables) {
+      if (d.type === 'tree') {
+        const t = d.ref;
+        ctx.drawImage(treeSprites[t.v], Math.round(t.x - 28), Math.round(t.y - 82));
+      } else if (d.type === 'fire') {
+        const bob = Math.sin(worldTime * 12) * 1.1;
+        ctx.drawImage(fireSprite, Math.round(FIRE.x - 17), Math.round(FIRE.y - 36 + bob * 0.3));
+        // lenguas de fuego animadas
+        ctx.fillStyle = '#f39a2e';
+        ctx.fillRect(Math.round(FIRE.x - 5 + Math.sin(worldTime * 9) * 2), Math.round(FIRE.y - 28), 3, 6);
+        ctx.fillRect(Math.round(FIRE.x + 3 + Math.cos(worldTime * 11) * 2), Math.round(FIRE.y - 30), 2, 7);
+        ctx.fillStyle = '#ffd56a';
+        ctx.fillRect(Math.round(FIRE.x - 1 + Math.sin(worldTime * 13) * 2), Math.round(FIRE.y - 35 + bob), 3, 9);
+        ctx.fillStyle = '#fff0a6';
+        ctx.fillRect(Math.round(FIRE.x + Math.sin(worldTime * 15) * 1.5), Math.round(FIRE.y - 33 + bob), 2, 4);
+      } else if (d.type === 'pickup') {
+        const p = d.ref;
+        const bob = Math.sin(worldTime * 2.5 + p.seed) * 1.4;
+        const spr = pickupSprites[p.kind];
+        ctx.drawImage(shadowSprite, Math.round(p.x - 15), Math.round(p.y - 5), 30, 10);
+        ctx.drawImage(spr, Math.round(p.x - 10), Math.round(p.y - 20 + bob));
+        if (p === nearPickup) {
+          const ay = Math.round(p.y - 27 + Math.sin(worldTime * 5) * 2);
+          ctx.fillStyle = '#f4d48b';
+          ctx.fillRect(Math.round(p.x - 4), ay, 8, 2);
+          ctx.fillRect(Math.round(p.x - 2), ay + 2, 4, 2);
+          ctx.fillStyle = 'rgba(244,212,139,.35)';
+          ctx.fillRect(Math.round(p.x - 8), ay - 3, 16, 1);
+        }
+      } else if (d.type === 'player') {
+        const p = player;
+        ctx.drawImage(shadowSprite, Math.round(p.x - 15), Math.round(p.y - 5), 30, 10);
+        const img = currentFrameImage();
+        if (img) {
+          ctx.save();
+          ctx.translate(Math.round(p.x), Math.round(p.y));
+          if (player.flip) ctx.scale(-1, 1);
+          ctx.drawImage(img, -FRAME_ANCHOR.x, -FRAME_ANCHOR.y);
+          ctx.restore();
+        }
+      }
+    }
+
+    // ascuas de la hoguera
+    if (!state.over) {
+      for (let i = 0; i < 6; i++) {
+        const life = ((worldTime * 0.55 + i * 0.173) % 1);
+        const ex = FIRE.x + Math.sin(i * 4.1 + worldTime * 2.2) * (4 + life * 9);
+        const ey = FIRE.y - 30 - life * 44;
+        ctx.fillStyle = 'rgba(255,' + (160 + Math.floor(life * 50)) + ',80,' + (0.85 * (1 - life)).toFixed(2) + ')';
+        ctx.fillRect(Math.round(ex), Math.round(ey), 2, 2);
+      }
+    }
+
+    // luciérnagas al anochecer / noche
+    const phase = getPhase(state.t);
+    if (phase.dark > 0.1) {
+      const strength = clamp((phase.dark - 0.1) / 0.25, 0, 1);
+      for (const f of fireflies) {
+        const fx = f.x + Math.sin(worldTime * 0.5 + f.phase) * f.drift;
+        const fy = f.y + Math.cos(worldTime * 0.43 + f.phase * 1.7) * f.drift * 0.65;
+        const glow = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(worldTime * 2.6 + f.phase * 3));
+        ctx.fillStyle = 'rgba(246,223,120,' + (glow * strength).toFixed(2) + ')';
+        ctx.fillRect(Math.round(fx), Math.round(fy), 2, 2);
+        if (glow > 0.72) {
+          ctx.fillStyle = 'rgba(246,223,120,' + (0.18 * strength).toFixed(2) + ')';
+          ctx.fillRect(Math.round(fx) - 2, Math.round(fy) - 2, 6, 6);
+        }
+      }
+    }
+    ctx.restore();
+    drawLighting(phase);
+  }
+
+  function drawLighting(phase) {
+    // Tinte de atardecer/amanecer
+    if (phase.tint) {
+      ctx.fillStyle = 'rgba(' + phase.tint[0] + ',' + phase.tint[1] + ',' + phase.tint[2] + ',' + phase.tintAlpha.toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (phase.dark <= 0.01) return;
+
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.clearRect(0, 0, W, H);
+    lctx.globalCompositeOperation = 'source-over';
+    lctx.fillStyle = 'rgba(7,13,35,' + phase.dark.toFixed(3) + ')';
+    lctx.fillRect(0, 0, W, H);
+
+    // Recorta la luz cálida de la hoguera y un halo suave alrededor de Aiko.
+    lctx.globalCompositeOperation = 'destination-out';
+    const fx = toScreenX(FIRE.x), fy = toScreenY(FIRE.y - 18);
+    const fireRadius = (176 + Math.sin(worldTime * 7) * 5) * ZOOM;
+    let grad = lctx.createRadialGradient(fx, fy, 10 * ZOOM, fx, fy, fireRadius);
+    grad.addColorStop(0, 'rgba(0,0,0,0.96)');
+    grad.addColorStop(0.4, 'rgba(0,0,0,0.78)');
+    grad.addColorStop(0.77, 'rgba(0,0,0,0.28)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    lctx.fillStyle = grad;
+    lctx.beginPath(); lctx.arc(fx, fy, fireRadius, 0, Math.PI * 2); lctx.fill();
+
+    const px = toScreenX(player.x), py = toScreenY(player.y - 44);
+    const playerRadius = 54 * ZOOM;
+    grad = lctx.createRadialGradient(px, py, 4 * ZOOM, px, py, playerRadius);
+    grad.addColorStop(0, 'rgba(0,0,0,0.48)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    lctx.fillStyle = grad;
+    lctx.beginPath(); lctx.arc(px, py, playerRadius, 0, Math.PI * 2); lctx.fill();
+    lctx.globalCompositeOperation = 'source-over';
+
+    ctx.drawImage(lightCanvas, 0, 0);
+
+    // Resplandor cálido aditivo
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    grad = ctx.createRadialGradient(fx, fy, 4, fx, fy, 96 * ZOOM);
+    const warm = 0.17 * clamp(phase.dark / 0.5, 0, 1);
+    grad.addColorStop(0, 'rgba(255,169,72,' + warm.toFixed(3) + ')');
+    grad.addColorStop(0.5, 'rgba(255,125,45,' + (warm * 0.45).toFixed(3) + ')');
+    grad.addColorStop(1, 'rgba(255,110,40,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(fx, fy, 96 * ZOOM, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawLoading() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#18271a'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#e7d6af';
+    ctx.font = '700 14px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('PREPARANDO EL BOSQUE…', W / 2, H / 2 - 8);
+    ctx.fillStyle = '#766244'; ctx.fillRect(W / 2 - 70, H / 2 + 8, 140, 6);
+    ctx.fillStyle = '#cfa45f'; ctx.fillRect(W / 2 - 70, H / 2 + 8, 140 * (loadedFrames / Math.max(1, totalFrames)), 6);
+    ctx.textAlign = 'left';
+  }
+
+  // ------------------------------------------------------------------
+  // Bucle principal.
+  // ------------------------------------------------------------------
+  let lastTime = 0, ready = false;
+  function loop(ms) {
+    const now = ms / 1000;
+    let dt = lastTime ? now - lastTime : 0;
+    lastTime = now;
+    dt = Math.min(dt, 0.05);
+    if (ready) {
+      if (state) update(dt);
+      if (state) drawWorld(now);
+    } else {
+      drawLoading();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // API mínima para pruebas automatizadas.
+  window.__aiko = {
+    get state() { return state; },
+    get player() { return player; },
+    get pickups() { return pickups; },
+    get nearPickup() { return nearPickup; },
+    get ready() { return ready; },
+    reset: () => { resetGame(); },
+    interact: () => handleInteract(),
+    rest: () => handleRest(),
+    setTime: t => { if (state) state.t = clamp(t, 0, DAY_SECONDS); },
+    teleport: (x, y) => { if (player) { player.x = x; player.y = y; resolveCollisions(); } },
+    ui: { end: $('end'), prompt: $('prompt'), toast: $('toast'), touch: $('touch') }
+  };
+
+  loadFrames().then(() => {
+    ready = true;
+    resetGame();
+    initInput();
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
