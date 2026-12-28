@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11151f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23d4bd8b'%3E%E2%9C%A7%3C/text%3E%3C/svg%3E">
+  <title>El reloj de la niebla — novela visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game" id="game">
+    <div class="scene scene-forest" id="scene">
+      <div class="sky-glow"></div><div class="moon"></div><div class="stars" aria-hidden="true">✦　 ·　 ✧　　·　 ✦　 ·　 ✧</div>
+      <div class="forest far"></div><div class="forest mid"></div><div class="forest near"></div>
+      <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ground"></div>
+      <div class="path"></div>
+      <div class="relic" id="relic" aria-label="Piedra luminosa"><span>✧</span></div>
+      <div class="scene-label"><span class="label-dot"></span><span id="location">BOSQUE DE LAS HORAS</span><span class="label-divider"></span><span id="chapter">CAPÍTULO I</span></div>
+      <div class="weather" id="weather">NOCHE · 21:17</div>
+      <div class="hero-wrap" id="heroWrap" aria-hidden="true">
+        <div class="aura"></div>
+        <svg class="hero" viewBox="0 0 420 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mika, una joven de cabello oscuro">
+          <defs>
+            <linearGradient id="hair" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#303448"/><stop offset=".52" stop-color="#171b2a"/><stop offset="1" stop-color="#090d18"/></linearGradient>
+            <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9c5e0"/><stop offset="1" stop-color="#817e9f"/></linearGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4d3"/><stop offset="1" stop-color="#e9bba9"/></linearGradient>
+            <linearGradient id="skirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#44445d"/><stop offset="1" stop-color="#252a40"/></linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+          </defs>
+          <ellipse cx="211" cy="675" rx="132" ry="16" fill="#111321" opacity=".42"/>
+          <!-- legs -->
+          <path d="M147 497l-7 126q-2 21 19 23l21-1 24-143zm93 1 14 123q2 17 20 20l20-2 3-22-12-131z" fill="url(#skin)"/>
+          <path d="M143 631q18-13 39 2l-1 26q-31 8-57-3-8-6 19-25m129-2q20-9 38 8l-2 22q-25 5-51-2-7-6 15-28" fill="#252438"/>
+          <path d="M115 656q32-8 66 4l2 10H99q2-9 16-14m142 2q29-11 51 1l10 11h-67z" fill="#9f9ab6"/>
+          <!-- body / coat -->
+          <path d="M147 290q-36 15-47 75l-26 142q50 26 137 19 83 0 123-27l-35-141q-10-46-55-67z" fill="url(#coat)" stroke="#d9d4ec" stroke-opacity=".25" stroke-width="3"/>
+          <path d="M146 438q67 22 144-1l29 92q-77 28-219 1z" fill="url(#skirt)"/>
+          <path d="M145 442q72 18 145-4l8 22q-81 27-158 4z" fill="#d5cde5"/>
+          <path d="M205 300l-14 108 22 28 24-29-15-108z" fill="#f5eff4" opacity=".9"/>
+          <path d="M208 304l-8 79 13 17 14-18-13-78z" fill="#9b769d"/>
+          <path d="M119 342l-39 135 19 8 53-122m133-22 43 131-19 10-53-121" fill="none" stroke="#e1dcee" stroke-width="17" stroke-linecap="round"/>
+          <!-- neck -->
+          <path d="M174 262h71v62q-27 37-68 0z" fill="url(#skin)"/>
+          <!-- hair behind -->
+          <path d="M131 104q-26 61-13 185-1 104 38 157l46-41 13-186zM280 100q38 53 26 156 23 100-4 166l-46-33-7-173z" fill="url(#hair)"/>
+          <!-- face -->
+          <path d="M148 130q6-62 69-65 67 2 76 67l-8 75q-7 66-67 84-53-17-66-76z" fill="url(#skin)"/>
+          <!-- fringe -->
+          <path d="M132 157q-14-89 41-112 49-28 101 5 40 26 23 115l-25-36q-13-20-25-44-26 42-94 55l-24 50z" fill="url(#hair)"/>
+          <path d="M144 120q35-3 62-42-5 42-46 65m68-83q15 38 49 60l-8 24q-39-28-45-63m39 77q21-25 41-24l-19 39-15 18z" fill="#252a3d"/>
+          <!-- eyes and expression -->
+          <path d="M159 185q19-15 38 1-18 24-38-1m71 0q19-15 38 1-19 24-38-1" fill="#f8f1ee"/>
+          <ellipse cx="179" cy="187" rx="6" ry="9" fill="#748ca8"/><ellipse cx="251" cy="187" rx="6" ry="9" fill="#748ca8"/>
+          <circle cx="181" cy="185" r="2.5" fill="#222334"/><circle cx="253" cy="185" r="2.5" fill="#222334"/>
+          <path d="M157 177q19-11 39-1m33 0q21-12 42 0" fill="none" stroke="#4b3846" stroke-width="4" stroke-linecap="round"/>
+          <path d="M204 220q10 5 19-1" fill="none" stroke="#b4777e" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M151 208q10 7 20 3m91-2q10 6 19-1" fill="none" stroke="#db9c9d" stroke-width="5" opacity=".38" stroke-linecap="round"/>
+          <!-- hair ribbons -->
+          <path d="M124 133q-29 0-36 22 22 13 43 1m190-33q26 5 28 28-20 9-39-5" fill="#aaa2c5"/>
+          <path d="M104 151l-11 20 25-9m218-18 8 22-24-10" fill="#d7cfe6"/>
+          <path d="M153 358q-4 77-33 129m166-131q11 79 37 111" fill="none" stroke="#aaa5bf" stroke-width="4" opacity=".6"/>
+          <!-- small brooch -->
+          <circle cx="270" cy="350" r="13" fill="#d5b877"/><circle cx="270" cy="350" r="6" fill="#eaf3ef"/><path d="M270 338v24m-12-12h24" stroke="#fff3c4" stroke-width="2"/>
+        </svg>
+        <div class="character-name" id="characterName">MIKA</div>
+      </div>
+      <div class="freeze-overlay" id="freezeOverlay"><div class="freeze-rings"><span></span><span></span><span></span><b>Ⅱ</b></div><p>EL TIEMPO ESTÁ EN PAUSA</p></div>
+      <div class="flash" id="flash"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="El reloj de la niebla"><span class="brand-mark">✧</span><span>UMBRA <small>STORIES</small></span></a>
+      <div class="top-actions"><button class="icon-btn" id="journalBtn" title="Diario" aria-label="Abrir diario">☷</button><button class="icon-btn" id="settingsBtn" title="Ajustes" aria-label="Ajustes">⚙</button><button class="icon-btn" id="fullscreenBtn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div>
+    </header>
+
+    <aside class="power-panel" aria-label="Poderes de Mika">
+      <div class="power-heading"><span>PODERES</span><i></i></div>
+      <button class="power-btn" id="pauseBtn" aria-label="Detener tiempo"><span class="power-icon">Ⅱ</span><span><b>Detener</b><small>TIEMPO</small></span><kbd>Q</kbd></button>
+      <button class="power-btn" id="rewindBtn" aria-label="Retroceder"><span class="power-icon rewind-icon">↶</span><span><b>Retroceder</b><small>UN MOMENTO</small></span><kbd>R</kbd></button>
+      <button class="power-btn" id="restartBtn" aria-label="Reiniciar historia"><span class="power-icon">⟲</span><span><b>Empezar</b><small>DE NUEVO</small></span></button>
+      <div class="power-note"><span class="tiny-star">✦</span> Nadie debe saber<br>lo que puedes hacer.</div>
+    </aside>
+
+    <section class="dialogue" id="dialogue" aria-live="polite">
+      <div class="dialogue-top"><div><span class="speaker-mark">✦</span><span class="speaker" id="speaker">NARRACIÓN</span></div><div class="dialogue-meta"><span id="lineCounter">01 / 12</span><span class="meta-divider"></span><span>◉ AUTO</span><button id="autoBtn" aria-label="Activar avance automático" title="Avance automático">○</button></div></div>
+      <p class="dialogue-text" id="dialogueText"></p>
+      <div class="choice-list" id="choices"></div>
+      <button class="continue" id="continueBtn"><span>CONTINUAR</span><span class="continue-key">⏎</span></button>
+      <div class="progress-track"><div id="progress"></div></div>
+    </section>
+
+    <div class="start-screen" id="startScreen">
+      <div class="title-card"><div class="title-kicker"><span></span> UNA NOVELA VISUAL ORIGINAL <span></span></div><div class="title-sigil">✧</div><h1>El reloj<br><em>de la niebla</em></h1><p class="title-sub">A veces, la vista más clara es la que nadie puede ver.</p><div class="title-rule"><span>✦</span></div><div class="title-details"><span>FANTASÍA · MISTERIO</span><span>CAPÍTULO I — LA PIEDRA</span></div><button class="start-btn" id="startBtn"><span>Comenzar historia</span><b>→</b></button><div class="start-hint">UNA HISTORIA SOBRE EL TIEMPO, LA CONFIANZA Y LO QUE ELEGIMOS VER</div></div>
+      <div class="start-credit">Desliza el tiempo. Cambia el destino.</div>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><div class="modal-symbol">✧</div><h2 id="modalTitle">Diario de Mika</h2><div id="modalContent"></div></section></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="hint-bottom"><span>ESPACIO</span> continuar <i>·</i> <span>Q</span> detener tiempo <i>·</i> <span>R</span> retroceder</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
